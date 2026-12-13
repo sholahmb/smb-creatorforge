@@ -1,0 +1,285 @@
+{
+  "_comment": "CreatorForge default parameters. Scripts read this file; edit values here instead of inside scripts.",
+  "version": "1.0.0",
+  "speech": {
+    "_comment": "Words per minute (clean text, without audio tags). Starting reference: Indonesian narration 120-160 wpm.",
+    "wpm": {
+      "id": {
+        "default": 140,
+        "calm": 120,
+        "reflective": 118,
+        "documentary": 132,
+        "conversational": 145,
+        "energetic": 160,
+        "fast": 168,
+        "children": 112,
+        "authoritative": 135,
+        "humorous": 150
+      },
+      "en": {
+        "default": 150,
+        "calm": 130,
+        "reflective": 125,
+        "documentary": 140,
+        "conversational": 155,
+        "energetic": 170,
+        "fast": 180,
+        "children": 120,
+        "authoritative": 145,
+        "humorous": 160
+      },
+      "ms": {
+        "default": 140,
+        "calm": 120,
+        "energetic": 158,
+        "children": 112
+      },
+      "_fallback": {
+        "default": 140
+      }
+    },
+    "range_pct": 0.1,
+    "pause_seconds": {
+      "period": 0.3,
+      "comma": 0.12,
+      "question": 0.35,
+      "exclamation": 0.3,
+      "ellipsis": 0.55,
+      "dash": 0.22,
+      "line_break": 0.2,
+      "paragraph": 0.5,
+      "pause_tag": 0.6,
+      "short_pause_tag": 0.35,
+      "long_pause_tag": 1.0
+    }
+  },
+  "scoring": {
+    "_comment": "Editorial score 0-100. Sub-scores are given 0-10 per criterion. Weights must sum to 1.0.",
+    "weights": {
+      "trend_relevance": 0.2,
+      "hook_strength": 0.2,
+      "audience_fit": 0.15,
+      "retention_potential": 0.15,
+      "originality": 0.1,
+      "visual_potential": 0.1,
+      "production_ease": 0.1
+    },
+    "labels": {
+      "trend_relevance": "Relevansi tren",
+      "hook_strength": "Kekuatan hook",
+      "audience_fit": "Minat & relevansi audiens",
+      "retention_potential": "Potensi retensi",
+      "originality": "Orisinalitas",
+      "visual_potential": "Potensi visual",
+      "production_ease": "Kemudahan produksi"
+    },
+    "min_concepts": 5,
+    "max_concepts": 10
+  },
+  "formats": {
+    "9:16": {
+      "width": 1080,
+      "height": 1920
+    },
+    "16:9": {
+      "width": 1920,
+      "height": 1080
+    },
+    "1:1": {
+      "width": 1080,
+      "height": 1080
+    },
+    "4:5": {
+      "width": 1080,
+      "height": 1350
+    },
+    "4:3": {
+      "width": 1440,
+      "height": 1080
+    },
+    "21:9": {
+      "width": 2520,
+      "height": 1080
+    }
+  },
+  "render": {
+    "fps": 30,
+    "crf": 18,
+    "preset": "medium",
+    "preview_preset": "veryfast",
+    "preview_scale": 0.5,
+    "video_codec": "libx264",
+    "pix_fmt": "yuv420p",
+    "audio_codec": "aac",
+    "audio_bitrate": "192k",
+    "audio_rate": 48000,
+    "default_transition": {
+      "type": "fade",
+      "duration": 0.35
+    },
+    "default_camera": {
+      "move": "ken_burns",
+      "intensity": 0.08
+    },
+    "background_supersample": 2.0,
+    "tail_seconds": 0.6,
+    "background_color": "#101014"
+  },
+  "audio": {
+    "target_lufs": -14.0,
+    "target_true_peak": -1.5,
+    "target_lra": 11.0,
+    "lufs_tolerance": 1.5,
+    "music_gain_db": -20.0,
+    "sfx_gain_db": -8.0,
+    "duck": {
+      "threshold": 0.03,
+      "ratio": 8,
+      "attack_ms": 20,
+      "release_ms": 350
+    },
+    "silence_noise_db": -35,
+    "silence_min_seconds": 0.22,
+    "max_leading_silence": 0.6,
+    "max_trailing_silence": 1.2,
+    "sync_tolerance_seconds": 0.25
+  },
+  "subtitles": {
+    "social": {
+      "max_chars_per_line": 22,
+      "max_lines": 2,
+      "max_words": 5,
+      "min_duration": 0.5,
+      "max_duration": 3.0,
+      "max_cps": 20,
+      "gap_break": 0.45
+    },
+    "standard": {
+      "max_chars_per_line": 42,
+      "max_lines": 2,
+      "max_words": 14,
+      "min_duration": 0.9,
+      "max_duration": 6.0,
+      "max_cps": 17,
+      "gap_break": 0.6
+    },
+    "karaoke": {
+      "max_chars_per_line": 18,
+      "max_lines": 1,
+      "max_words": 3,
+      "min_duration": 0.35,
+      "max_duration": 2.0,
+      "max_cps": 22,
+      "gap_break": 0.35
+    },
+    "ass": {
+      "font": "Montserrat",
+      "fallback_fonts": [
+        "Poppins",
+        "Inter",
+        "Arial",
+        "DejaVu Sans"
+      ],
+      "font_size_ratio_portrait": 0.042,
+      "font_size_ratio_landscape": 0.055,
+      "margin_v_ratio_portrait": 0.24,
+      "margin_v_ratio_landscape": 0.08,
+      "primary_color": "#FFFFFF",
+      "highlight_color": "#FFD400",
+      "outline_color": "#000000",
+      "outline": 5,
+      "shadow": 0,
+      "bold": true,
+      "uppercase": false
+    }
+  },
+  "thumbnail": {
+    "sizes": {
+      "youtube": [
+        1280,
+        720
+      ],
+      "shorts_cover": [
+        1080,
+        1920
+      ],
+      "reels_cover": [
+        1080,
+        1920
+      ],
+      "square": [
+        1080,
+        1080
+      ],
+      "feed_4x5": [
+        1080,
+        1350
+      ]
+    },
+    "max_words_recommended": 5,
+    "min_contrast_ratio": 4.5,
+    "max_file_mb": 2.0
+  },
+  "naming": {
+    "asset_id_regex": "^(CHAR|EXP|POSE|BG|FG|MG|PROP|DIAG|FX|ATM|TXT|THUMB|BRAND|REF)_[A-Z0-9]+(_[A-Z0-9]+)*$",
+    "scene_id_regex": "^S[0-9]{2,3}[A-Z]?$",
+    "category_prefix": {
+      "character": "CHAR",
+      "expression": "CHAR",
+      "pose": "CHAR",
+      "reference_sheet": "REF",
+      "background": "BG",
+      "foreground": "FG",
+      "midground": "MG",
+      "prop": "PROP",
+      "diagram": "DIAG",
+      "vfx": "FX",
+      "atmosphere": "ATM",
+      "text_overlay": "TXT",
+      "thumbnail": "THUMB",
+      "branding": "BRAND"
+    },
+    "category_folder": {
+      "character": "characters",
+      "expression": "characters",
+      "pose": "characters",
+      "reference_sheet": "characters/reference",
+      "background": "backgrounds",
+      "foreground": "foreground",
+      "midground": "midground",
+      "prop": "props",
+      "diagram": "diagrams",
+      "vfx": "fx",
+      "atmosphere": "fx",
+      "text_overlay": "overlays",
+      "thumbnail": "thumbnail",
+      "branding": "branding"
+    }
+  },
+  "project_dirs": [
+    "01_research",
+    "02_concepts",
+    "03_script",
+    "04_audio",
+    "04_audio/music",
+    "04_audio/sfx",
+    "05_visual",
+    "06_assets/characters",
+    "06_assets/backgrounds",
+    "06_assets/foreground",
+    "06_assets/midground",
+    "06_assets/props",
+    "06_assets/diagrams",
+    "06_assets/fx",
+    "06_assets/overlays",
+    "06_assets/branding",
+    "06_assets/thumbnail",
+    "07_storyboard",
+    "08_video",
+    "09_subtitles",
+    "10_thumbnail",
+    "11_publishing",
+    "12_qa",
+    "deliverables"
+  ]
+}

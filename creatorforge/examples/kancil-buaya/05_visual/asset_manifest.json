@@ -1,0 +1,58 @@
+{
+  "schema_version": "1.0",
+  "project_slug": "kancil-buaya",
+  "style_bible_ref": "05_visual/style_bible.md",
+  "style_anchor": "layered paper cut-out diorama illustration, handcrafted craft paper with visible fibre texture, slightly torn deckled edges, soft drop shadows between paper layers, warm tropical palette of jungle green #2F7D4F, river teal #2A9D8F, sand #E9C46A, terracotta #E76F51 and cream #F4EDE1, gentle morning light from upper left, children's storybook mood",
+  "global_negative": "text, letters, watermark, logo, signature, photorealistic, 3d render, glossy plastic, extra limbs, extra eyes, deformed anatomy, cropped body, blurry, frame border",
+  "defaults": {"aspect_ratio": "9:16", "resolution": "1080x1920"},
+  "characters": [
+    {
+      "id": "KANCIL",
+      "name": "Kancil",
+      "master_prompt": "Kancil, a small clever Javan mouse-deer, slender legs, compact body about one third the height of an adult crocodile's length, warm cinnamon-brown paper fur with a cream belly and cream throat patch, large dark almond eyes with a white paper highlight, small pointed ears with peach inner ear, tiny black hooves, short tail, no antlers, expressive eyebrows cut from darker brown paper, clean silhouette",
+      "reference_asset": "REF_KANCIL_001_SHEET",
+      "scale_reference": "Kancil height ≈ 0.35 × Buaya body length; Buaya head ≈ Kancil height"
+    },
+    {
+      "id": "BUAYA",
+      "name": "Buaya",
+      "master_prompt": "Buaya, a big friendly-but-greedy river crocodile, long olive-green paper body with darker green scale plates cut as overlapping paper rectangles, pale yellow-green belly, rounded snout with a row of small cream triangle teeth, round yellow eyes with black slit pupils sitting on top of the head, chunky short legs, thick tail with ridges",
+      "reference_asset": "REF_BUAYA_001_SHEET",
+      "scale_reference": "Buaya body length ≈ 3 × Kancil height"
+    }
+  ],
+  "assets": [
+    {"asset_id": "REF_KANCIL_001_SHEET", "category": "reference_sheet", "description": "Character reference sheet Kancil", "story_function": "Identity anchor for every Kancil asset", "scenes": [], "character_ref": "KANCIL",
+     "prompt": "character reference sheet of Kancil: front view, side view, back view, three-quarter view, full body, plus a row of 6 facial expressions (neutral, happy, laughing, mischievous, thinking, surprised), evenly spaced on a plain light background, consistent proportions in every view", "aspect_ratio": "16:9", "resolution": "2048x1152", "transparent": false, "status": "prompted", "file": "06_assets/characters/reference/REF_KANCIL_001_SHEET.png"},
+    {"asset_id": "REF_BUAYA_001_SHEET", "category": "reference_sheet", "description": "Character reference sheet Buaya", "story_function": "Identity anchor for every Buaya asset", "scenes": [], "character_ref": "BUAYA",
+     "prompt": "character reference sheet of Buaya: side view, front view, top view, three-quarter view, plus a row of 4 expressions (neutral, curious, surprised, angry), evenly spaced on a plain light background, consistent proportions", "aspect_ratio": "16:9", "resolution": "2048x1152", "transparent": false, "status": "prompted", "file": "06_assets/characters/reference/REF_BUAYA_001_SHEET.png"},
+    {"asset_id": "CHAR_KANCIL_001_NEUTRAL", "category": "character", "description": "Kancil berdiri, ekspresi netral, tampak tiga-perempat menghadap kanan", "story_function": "Perkenalan & mendarat", "scenes": ["S01", "S08"], "character_ref": "KANCIL",
+     "prompt": "Kancil standing alert, neutral calm expression, three-quarter view facing right, all four legs visible", "camera_angle": "eye level", "composition": "full body centered", "aspect_ratio": "3:4", "resolution": "1200x1600", "transparent": true, "motion": "slide in from left, idle bob", "status": "prompted"},
+    {"asset_id": "CHAR_KANCIL_002_THINKING", "category": "pose", "description": "Kancil berpikir, satu kaki depan terangkat menunjuk", "story_function": "Memberi instruksi berbaris", "scenes": ["S05"], "character_ref": "KANCIL",
+     "prompt": "Kancil thinking with a sly half-smile, one front hoof raised pointing forward, head tilted, three-quarter view facing left", "camera_angle": "eye level", "composition": "full body", "aspect_ratio": "3:4", "resolution": "1200x1600", "transparent": true, "motion": "idle talk bounce", "status": "prompted"},
+    {"asset_id": "CHAR_KANCIL_003_MISCHIEVOUS", "category": "expression", "description": "Kancil tersenyum licik sambil berbicara", "story_function": "Memulai tipu daya", "scenes": ["S03"], "character_ref": "KANCIL",
+     "prompt": "Kancil with a mischievous grin, eyebrows raised, mouth open mid-sentence, leaning slightly forward, three-quarter view facing right", "camera_angle": "eye level", "composition": "full body", "aspect_ratio": "3:4", "resolution": "1200x1600", "transparent": true, "motion": "idle talk bounce", "status": "prompted"},
+    {"asset_id": "CHAR_KANCIL_004_JUMPING", "category": "pose", "description": "Kancil melompat, kaki terlipat di udara", "story_function": "Melompati punggung buaya", "scenes": ["S06", "S07"], "character_ref": "KANCIL",
+     "prompt": "Kancil mid-jump, legs tucked, body stretched in an arc, joyful focused expression, side view facing right, small paper motion lines behind", "camera_angle": "side view", "composition": "full body", "aspect_ratio": "1:1", "resolution": "1400x1400", "transparent": true, "motion": "drift right + hover", "status": "prompted"},
+    {"asset_id": "CHAR_KANCIL_005_LAUGHING", "category": "expression", "description": "Kancil tertawa lepas", "story_function": "Punchline", "scenes": ["S10"], "character_ref": "KANCIL",
+     "prompt": "Kancil laughing out loud, eyes squeezed shut, head tilted back, one front hoof on belly, three-quarter view facing left", "camera_angle": "eye level", "composition": "full body", "aspect_ratio": "3:4", "resolution": "1200x1600", "transparent": true, "motion": "talk bounce then exit right", "status": "prompted"},
+    {"asset_id": "CHAR_BUAYA_001_CURIOUS", "category": "expression", "description": "Buaya muncul dari air, penasaran", "story_function": "Reaksi tergoda", "scenes": ["S04"], "character_ref": "BUAYA",
+     "prompt": "Buaya head and upper body rising out of water, curious raised brow, mouth slightly open, three-quarter view facing left, paper water ripples around the neck", "camera_angle": "slightly low angle", "composition": "head and shoulders", "aspect_ratio": "4:3", "resolution": "1600x1200", "transparent": true, "motion": "slide up from water", "status": "prompted"},
+    {"asset_id": "CHAR_BUAYA_002_ROW", "category": "pose", "description": "Barisan lima buaya dari samping membentuk jembatan", "story_function": "Jembatan hidup", "scenes": ["S06", "S07", "S11"], "character_ref": "BUAYA",
+     "prompt": "a straight row of five identical Buaya crocodiles floating nose-to-tail across the frame, side view, backs flat above the water line like stepping stones", "camera_angle": "side view", "composition": "wide horizontal strip", "aspect_ratio": "4:1", "resolution": "2400x600", "transparent": true, "motion": "rise from water", "status": "prompted"},
+    {"asset_id": "CHAR_BUAYA_003_SURPRISED", "category": "expression", "description": "Buaya terkejut dan bingung", "story_function": "Twist", "scenes": ["S09"], "character_ref": "BUAYA",
+     "prompt": "Buaya head close-up, shocked wide eyes, jaw dropped, small paper question mark floating above, front view", "camera_angle": "eye level close-up", "composition": "head", "aspect_ratio": "1:1", "resolution": "1400x1400", "transparent": true, "motion": "pop + shake", "status": "prompted"},
+    {"asset_id": "BG_RIVERBANK_001", "category": "background", "description": "Tepi sungai tropis, kabut pagi", "story_function": "Setting utama sisi awal", "scenes": ["S01", "S03", "S05"],
+     "prompt": "tropical riverbank at misty morning, wide calm teal river in the middle distance, dense layered jungle on the far bank, ferns and stones in the near ground, empty clear space in the lower third for characters", "camera_angle": "eye level wide", "composition": "rule of thirds, horizon at 55%", "lighting": "soft morning light from upper left, light mist", "background_requirements": "no characters, no animals", "aspect_ratio": "9:16", "resolution": "1080x1920", "transparent": false, "status": "prompted"},
+    {"asset_id": "BG_FAR_BANK_001", "category": "background", "description": "Tepi seberang dengan kebun timun", "story_function": "Tujuan", "scenes": ["S02", "S08", "S10"],
+     "prompt": "the far side of a tropical river, grassy bank with a small cucumber garden on climbing bamboo trellis, jungle behind, open flat ground in the lower third", "camera_angle": "eye level wide", "composition": "garden on the right third", "lighting": "warm late-morning light", "background_requirements": "no characters", "aspect_ratio": "9:16", "resolution": "1080x1920", "transparent": false, "status": "prompted"},
+    {"asset_id": "BG_RIVER_SIDE_001", "category": "background", "description": "Sungai dari samping, air luas", "story_function": "Arena jembatan buaya", "scenes": ["S04", "S06", "S07", "S09", "S11"],
+     "prompt": "side view cross-section of a wide tropical river, layered paper waves in the foreground, river banks at the far left and far right edges, jungle silhouettes, open water band across the lower half", "camera_angle": "side view", "composition": "horizontal water band at 60-90% height", "lighting": "bright day, subtle reflections", "background_requirements": "no characters", "aspect_ratio": "9:16", "resolution": "1080x1920", "transparent": false, "status": "prompted"},
+    {"asset_id": "FG_LEAVES_001", "category": "foreground", "description": "Daun tropis di pinggir frame", "story_function": "Kedalaman/parallax", "scenes": ["S01", "S03"],
+     "prompt": "frame of large tropical paper leaves and fern fronds along the left, right and bottom edges only, center completely empty", "aspect_ratio": "9:16", "resolution": "1080x1920", "transparent": true, "motion": "slow horizontal drift", "status": "prompted"},
+    {"asset_id": "PROP_TIMUN_001", "category": "prop", "description": "Tanaman timun berbuah ranum", "story_function": "Motivasi Kancil", "scenes": ["S02"],
+     "prompt": "a lush cucumber vine on a bamboo trellis with several ripe green cucumbers and yellow flowers", "aspect_ratio": "3:4", "resolution": "900x1200", "transparent": true, "motion": "pop in, gentle sway", "status": "prompted"},
+    {"asset_id": "FX_SPLASH_001", "category": "vfx", "description": "Percikan air kertas", "story_function": "Buaya muncul", "scenes": ["S04"],
+     "prompt": "a crown-shaped water splash made of layered teal and white paper droplets", "aspect_ratio": "1:1", "resolution": "800x800", "transparent": true, "motion": "fade in/out quickly", "status": "prompted"}
+  ]
+}

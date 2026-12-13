@@ -1,0 +1,49 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "CreatorForge content concept recommendations",
+  "type": "object",
+  "required": ["concepts"],
+  "properties": {
+    "research_date": {"type": "string"},
+    "region": {"type": "string"},
+    "concepts": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 10,
+      "items": {
+        "type": "object",
+        "required": ["title", "premise", "scores"],
+        "properties": {
+          "code": {"type": "string", "pattern": "^[A-J]$"},
+          "title": {"type": "string", "minLength": 3},
+          "premise": {"type": "string"},
+          "content_type": {"type": "string"},
+          "angle": {"type": "string"},
+          "audience": {"type": "string"},
+          "why_interesting": {"type": "string"},
+          "hook": {"type": "string"},
+          "platforms": {"type": "array", "items": {"type": "string"}},
+          "duration": {"type": "string"},
+          "visual_potential": {"type": "string"},
+          "keywords": {"type": "array", "items": {"type": "string"}},
+          "difficulty": {"type": "string", "enum": ["mudah", "sedang", "sulit", "easy", "medium", "hard"]},
+          "evidence": {"type": "array", "items": {"type": "string"}},
+          "scores": {
+            "type": "object",
+            "required": ["trend_relevance", "hook_strength", "audience_fit", "retention_potential", "originality", "visual_potential", "production_ease"],
+            "properties": {
+              "trend_relevance": {"type": "number", "minimum": 0, "maximum": 10},
+              "hook_strength": {"type": "number", "minimum": 0, "maximum": 10},
+              "audience_fit": {"type": "number", "minimum": 0, "maximum": 10},
+              "retention_potential": {"type": "number", "minimum": 0, "maximum": 10},
+              "originality": {"type": "number", "minimum": 0, "maximum": 10},
+              "visual_potential": {"type": "number", "minimum": 0, "maximum": 10},
+              "production_ease": {"type": "number", "minimum": 0, "maximum": 10}
+            }
+          },
+          "total": {"type": "number", "minimum": 0, "maximum": 100}
+        }
+      }
+    }
+  }
+}

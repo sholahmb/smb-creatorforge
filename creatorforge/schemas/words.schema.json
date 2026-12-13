@@ -1,0 +1,24 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "CreatorForge normalized word timings",
+  "type": "object",
+  "required": ["words"],
+  "properties": {
+    "source": {"type": "string"},
+    "audio": {"type": ["string", "null"]},
+    "duration_s": {"type": ["number", "null"]},
+    "words": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["text", "start", "end"],
+        "properties": {
+          "text": {"type": "string"},
+          "start": {"type": "number", "minimum": 0},
+          "end": {"type": "number", "minimum": 0},
+          "speaker": {"type": ["string", "null"]}
+        }
+      }
+    }
+  }
+}

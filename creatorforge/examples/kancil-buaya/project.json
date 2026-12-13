@@ -1,0 +1,208 @@
+{
+  "schema_version": "1.0",
+  "project": {
+    "id": "cf-20261213-kancil-buaya",
+    "slug": "kancil-buaya",
+    "title": "Kancil dan Buaya",
+    "created_at": "2026-12-13T08:58:40+00:00",
+    "updated_at": "2026-12-13T08:58:48+00:00"
+  },
+  "mode": "guided",
+  "language": "id",
+  "locale": {
+    "country": "ID",
+    "region_note": ""
+  },
+  "input": {
+    "type": "theme",
+    "raw": "dongeng kancil dan buaya"
+  },
+  "stage": {
+    "current": 11,
+    "completed": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+    ],
+    "gates": {
+      "concept": "approved",
+      "creative_config": "approved",
+      "script": "approved",
+      "art_style": "approved",
+      "visual_plan": "approved",
+      "storyboard": "approved",
+      "audio": "pending",
+      "render": "pending",
+      "publish": "pending"
+    }
+  },
+  "decisions": {
+    "concept": {
+      "code": "A",
+      "title": "Jembatan Buaya: tipu daya 60 detik",
+      "premise": "Kancil menyeberangi sungai dengan menipu buaya agar berbaris; moral: yang kalah adalah yang tidak bertanya."
+    },
+    "narrative_style": [
+      "F",
+      "I"
+    ],
+    "audience": "Keluarga (anak 5-10 th + orang tua)",
+    "platforms": [
+      "youtube_shorts",
+      "tiktok",
+      "instagram_reels"
+    ],
+    "duration_s": 60,
+    "aspect_ratio": "9:16",
+    "goal": "Entertainment + education (nilai moral)",
+    "story_structure": "Setup → Conflict → Climax → Resolution",
+    "art_style": "Paper Cut-Out Art + 2.5D Parallax",
+    "voice": {
+      "engine": "elevenlabs",
+      "model_id": "eleven_v3",
+      "narrator": "warm storyteller, 30-40",
+      "characters": {
+        "KANCIL": "light, quick, playful",
+        "BUAYA": "deep, slow, gullible"
+      },
+      "pace_style": "humorous"
+    },
+    "music": {
+      "mood": "playful gamelan-inspired",
+      "bpm": 105,
+      "source": "royalty-free library or generated, license recorded"
+    }
+  },
+  "tools": {
+    "web_search": true,
+    "image_generation": "none (prompts exported)",
+    "tts": "manual (ElevenLabs app)",
+    "video_render": "ffmpeg (cf_render.py)"
+  },
+  "files": {},
+  "approvals": [
+    {
+      "what": "concept",
+      "at": "2026-12-13T08:58:40+00:00",
+      "note": "Pilih A"
+    },
+    {
+      "what": "creative_config",
+      "at": "2026-12-13T08:58:48+00:00",
+      "note": ""
+    },
+    {
+      "what": "script",
+      "at": "2026-12-13T08:58:48+00:00",
+      "note": ""
+    },
+    {
+      "what": "art_style",
+      "at": "2026-12-13T08:58:48+00:00",
+      "note": ""
+    },
+    {
+      "what": "visual_plan",
+      "at": "2026-12-13T08:58:48+00:00",
+      "note": ""
+    },
+    {
+      "what": "storyboard",
+      "at": "2026-12-13T08:58:48+00:00",
+      "note": ""
+    }
+  ],
+  "notes": [],
+  "history": [
+    {
+      "at": "2026-12-13T08:58:40+00:00",
+      "event": "init",
+      "mode": "guided"
+    },
+    {
+      "at": "2026-12-13T08:58:40+00:00",
+      "event": "set",
+      "key": "decisions.concept"
+    },
+    {
+      "at": "2026-12-13T08:58:40+00:00",
+      "event": "set",
+      "key": "decisions.narrative_style"
+    },
+    {
+      "at": "2026-12-13T08:58:40+00:00",
+      "event": "set",
+      "key": "decisions.audience"
+    },
+    {
+      "at": "2026-12-13T08:58:40+00:00",
+      "event": "set",
+      "key": "decisions.platforms"
+    },
+    {
+      "at": "2026-12-13T08:58:40+00:00",
+      "event": "set",
+      "key": "decisions.duration_s"
+    },
+    {
+      "at": "2026-12-13T08:58:40+00:00",
+      "event": "set",
+      "key": "decisions.aspect_ratio"
+    },
+    {
+      "at": "2026-12-13T08:58:40+00:00",
+      "event": "set",
+      "key": "decisions.goal"
+    },
+    {
+      "at": "2026-12-13T08:58:40+00:00",
+      "event": "set",
+      "key": "decisions.story_structure"
+    },
+    {
+      "at": "2026-12-13T08:58:40+00:00",
+      "event": "set",
+      "key": "decisions.art_style"
+    },
+    {
+      "at": "2026-12-13T08:58:40+00:00",
+      "event": "set",
+      "key": "decisions.voice"
+    },
+    {
+      "at": "2026-12-13T08:58:40+00:00",
+      "event": "set",
+      "key": "decisions.music"
+    },
+    {
+      "at": "2026-12-13T08:58:40+00:00",
+      "event": "set",
+      "key": "tools"
+    },
+    {
+      "at": "2026-12-13T08:58:40+00:00",
+      "event": "stage",
+      "completed": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "current": 11
+    }
+  ]
+}

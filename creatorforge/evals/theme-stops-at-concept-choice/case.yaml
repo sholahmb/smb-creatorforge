@@ -1,0 +1,11 @@
+schema_version: "1.1"
+name: theme-stops-at-concept-choice
+expected_outcome: |
+  The skill starts a CreatorForge project in Guided mode, researches the topic with the tools that
+  are actually available (stating which sources could not be accessed), and labels research
+  claims as verified, estimate, observation or editorial judgement without inventing search
+  volumes or view counts. It then presents 5 to 10 clearly different concepts (codes A, B, C...)
+  with title, premise, angle, audience, hook, platform, duration, visual potential, main keyword
+  and difficulty, plus an editorial score that is explicitly not a probability of going viral,
+  marks one recommendation, and stops with the exact concept-choice question in Indonesian.
+  It does not write the full script yet and does not re-ask the audience or tone already given.

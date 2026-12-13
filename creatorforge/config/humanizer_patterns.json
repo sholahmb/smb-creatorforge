@@ -1,0 +1,67 @@
+{
+  "_comment": "Patterns used by cf_humanize_lint.py. These phrases are not forbidden: they get flagged so the writer can decide whether each one is natural in context. Patterns are case-insensitive Python regular expressions.",
+  "id": {
+    "cliches": [
+      {"pattern": "tahukah (kamu|anda)( bahwa)?", "hint": "Pembuka template. Ganti dengan fakta/gambaran konkret langsung."},
+      {"pattern": "di balik (semua|itu|semua itu|layar)", "hint": "Frasa transisi generik."},
+      {"pattern": "di tengah (kehidupan|dunia|era|zaman) yang (serba )?(cepat|modern|sibuk)", "hint": "Pembuka klise."},
+      {"pattern": "(bukan|tidak) (hanya )?sekadar", "hint": "Pola 'bukan sekadar' sering terdengar seperti AI bila diulang."},
+      {"pattern": "lebih dari sekadar", "hint": "Klise."},
+      {"pattern": "mari kita (telusuri|selami|jelajahi|bahas|kupas)", "hint": "Ajakan template; langsung masuk ke isi."},
+      {"pattern": "sebuah perjalanan yang (luar biasa|menakjubkan|panjang)", "hint": "Metafora generik."},
+      {"pattern": "ternyata jawabannya (sangat |cukup )?(mengejutkan|mencengangkan)", "hint": "Janji tanpa isi; tunjukkan kejutannya."},
+      {"pattern": "pada akhirnya,? (kita|kami|kamu|anda) (menyadari|sadar|belajar)", "hint": "Kesimpulan klise."},
+      {"pattern": "(hal ini|ini) (menunjukkan|membuktikan) bahwa", "hint": "Gaya artikel/makalah."},
+      {"pattern": "tidak dapat dipungkiri", "hint": "Gaya formal tulisan."},
+      {"pattern": "perlu (diingat|dicatat|digarisbawahi)", "hint": "Gaya tulisan formal."},
+      {"pattern": "(dalam|di) era (digital|modern) (ini|seperti sekarang)", "hint": "Pembuka klise."},
+      {"pattern": "seiring (berjalannya|berkembangnya) (waktu|zaman)", "hint": "Klise."},
+      {"pattern": "memainkan peran (penting|krusial|vital)", "hint": "Frasa generik."},
+      {"pattern": "(sangat )?(penting|krusial) untuk (dipahami|diketahui)", "hint": "Pengisi."},
+      {"pattern": "(menariknya|uniknya|faktanya|nah,? ternyata)", "hint": "Boleh, tapi jangan diulang sebagai pola transisi."},
+      {"pattern": "siap(kah)? (untuk )?(terkejut|terpukau)", "hint": "Clickbait ringan."},
+      {"pattern": "rahasia yang (jarang|tidak banyak) (diketahui|orang tahu)", "hint": "Klaim berlebihan jika tidak benar-benar rahasia."},
+      {"pattern": "jangan lupa (like|subscribe|follow|share)", "hint": "CTA template; pakai hanya jika relevan dan diberi alasan."},
+      {"pattern": "(dengan kata lain|singkatnya|intinya),", "hint": "Periksa apakah memang perlu merangkum."},
+      {"pattern": "bayangkan (saja|jika|kalau)", "hint": "Boleh sekali; jangan jadi pola berulang."},
+      {"pattern": "menjadi (saksi bisu|bukti nyata)", "hint": "Metafora usang."},
+      {"pattern": "(keajaiban|misteri) (alam|dunia) yang (tak|tidak) terpecahkan", "hint": "Hiperbola."}
+    ],
+    "fillers": ["sebenarnya", "pada dasarnya", "secara umum", "tentunya", "tentu saja", "sangat", "benar-benar", "berbagai macam", "dan lain sebagainya", "yang mana"],
+    "formal_markers": ["oleh karena itu", "dengan demikian", "adapun", "yakni", "merupakan", "tersebut", "dalam rangka", "terhadap", "guna"],
+    "not_only_but_also": "(bukan|tidak) (hanya|cuma|sekadar)\\b.{1,80}?\\b(tetapi|tapi|melainkan|namun) (juga)?",
+    "sentence_long_words": 24,
+    "sentence_very_long_words": 32
+  },
+  "en": {
+    "cliches": [
+      {"pattern": "did you know( that)?", "hint": "Template opener."},
+      {"pattern": "in today'?s (fast-paced|digital|modern) world", "hint": "Cliche opener."},
+      {"pattern": "(it'?s )?not (just|only|merely) (about )?.{1,40}?, (it'?s|but)", "hint": "Not-just-X-but-Y pattern."},
+      {"pattern": "more than (just|merely)", "hint": "Cliche."},
+      {"pattern": "let'?s (dive|delve|explore|unpack)", "hint": "Template invitation."},
+      {"pattern": "\\bdelve\\b", "hint": "Overused AI word."},
+      {"pattern": "a (testament|tapestry|journey) (to|of)", "hint": "Overused metaphor."},
+      {"pattern": "the answer (may|will) (surprise|shock) you", "hint": "Empty promise."},
+      {"pattern": "in the end,? we (realize|learn)", "hint": "Cliche conclusion."},
+      {"pattern": "plays a (crucial|pivotal|vital) role", "hint": "Generic."},
+      {"pattern": "(it'?s )?important to (note|remember)", "hint": "Filler."},
+      {"pattern": "\\b(navigate|landscape|realm|unleash|elevate|seamless|game[- ]changer)\\b", "hint": "Buzzword."},
+      {"pattern": "buckle up", "hint": "Cliche."},
+      {"pattern": "don'?t forget to (like|subscribe|follow)", "hint": "Template CTA."}
+    ],
+    "fillers": ["actually", "basically", "essentially", "really", "very", "truly", "literally", "various", "in order to"],
+    "formal_markers": ["furthermore", "moreover", "thus", "hence", "therefore", "additionally", "consequently", "utilize"],
+    "not_only_but_also": "not (only|just|merely)\\b.{1,80}?\\bbut (also)?",
+    "sentence_long_words": 26,
+    "sentence_very_long_words": 35
+  },
+  "universal": {
+    "em_dash_per_100_words_max": 1.5,
+    "exclamation_ratio_max": 0.25,
+    "question_ratio_max": 0.35,
+    "sentence_length_cv_min": 0.35,
+    "repeated_opener_max": 2,
+    "repeated_trigram_min_count": 3
+  }
+}

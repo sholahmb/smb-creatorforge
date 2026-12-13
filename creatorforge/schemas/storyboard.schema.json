@@ -1,0 +1,94 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "CreatorForge storyboard / render plan",
+  "type": "object",
+  "required": ["schema_version", "format", "scenes"],
+  "properties": {
+    "schema_version": {"type": "string"},
+    "project_slug": {"type": "string"},
+    "timing_source": {"type": "string", "enum": ["estimate", "alignment", "pauses", "manual"]},
+    "format": {
+      "type": "object",
+      "required": ["aspect_ratio"],
+      "properties": {
+        "aspect_ratio": {"type": "string", "pattern": "^[0-9]{1,2}:[0-9]{1,2}$"},
+        "width": {"type": "integer", "minimum": 64},
+        "height": {"type": "integer", "minimum": 64},
+        "fps": {"type": "number", "minimum": 12, "maximum": 120}
+      }
+    },
+    "audio": {
+      "type": "object",
+      "properties": {
+        "voiceover": {"type": ["string", "null"]},
+        "duration_s": {"type": ["number", "null"], "minimum": 0},
+        "tail_s": {"type": "number", "minimum": 0},
+        "music": {"type": ["object", "null"]},
+        "music_direction": {"type": ["string", "object", "null"]}
+      }
+    },
+    "defaults": {"type": "object"},
+    "scenes": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["id", "narration"],
+        "properties": {
+          "id": {"type": "string", "pattern": "^S[0-9]{2,3}[A-Z]?$"},
+          "narration": {"type": "string"},
+          "narration_tagged": {"type": "string"},
+          "speaker": {"type": ["string", "null"]},
+          "start": {"type": ["number", "null"], "minimum": 0},
+          "end": {"type": ["number", "null"], "minimum": 0},
+          "duration": {"type": ["number", "null"], "minimum": 0},
+          "purpose": {"type": "string"},
+          "beat": {"type": "string"},
+          "setting": {"type": "string"},
+          "camera": {
+            "type": "object",
+            "properties": {
+              "shot": {"type": "string"},
+              "move": {"type": "string", "enum": ["static", "push_in", "pull_out", "pan_left", "pan_right", "tilt_up", "tilt_down", "ken_burns", "ken_burns_reverse", "drift"]},
+              "intensity": {"type": "number", "minimum": 0, "maximum": 0.6},
+              "focus": {"type": "object"}
+            }
+          },
+          "layers": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["asset_id", "role"],
+              "properties": {
+                "asset_id": {"type": "string"},
+                "role": {"type": "string", "enum": ["background", "midground", "foreground", "character", "prop", "vfx", "atmosphere", "diagram", "text_overlay", "branding"]},
+                "file": {"type": "string"},
+                "position": {"type": "object"},
+                "scale": {"type": "number", "minimum": 0.01, "maximum": 4},
+                "opacity": {"type": "number", "minimum": 0, "maximum": 1},
+                "flip": {"type": "boolean"},
+                "enter": {"type": ["object", "null"]},
+                "exit": {"type": ["object", "null"]},
+                "idle": {"type": ["string", "object", "null"]},
+                "drift": {"type": ["object", "null"]},
+                "start": {"type": "number", "minimum": 0},
+                "end": {"type": "number", "minimum": 0}
+              }
+            }
+          },
+          "characters": {"type": "array", "items": {"type": "object"}},
+          "props": {"type": "array"},
+          "foreground": {"type": "array"},
+          "character_movement": {"type": "string"},
+          "environment_motion": {"type": "string"},
+          "transition_in": {"type": ["object", "string", "null"]},
+          "on_screen_text": {"type": ["object", "string", "null"]},
+          "subtitle": {"type": "string"},
+          "sfx": {"type": "array", "items": {"type": "object"}},
+          "music_cue": {"type": "string"},
+          "notes": {"type": "string"}
+        }
+      }
+    }
+  }
+}

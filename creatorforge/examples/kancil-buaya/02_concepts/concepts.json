@@ -1,0 +1,163 @@
+{
+  "research_date": "CONTOH FORMAT — isi dengan tanggal riset nyata",
+  "region": "ID",
+  "note": "Contoh format. Skor di bawah adalah ilustrasi penilaian editorial, bukan hasil riset nyata.",
+  "concepts": [
+    {
+      "title": "Jembatan Buaya: tipu daya 60 detik",
+      "premise": "Kancil menyeberang dengan menipu buaya agar berbaris; moral: yang kalah adalah yang tidak bertanya.",
+      "content_type": "Fiction and fables",
+      "angle": "Moral baru yang lebih relevan (berpikir kritis) daripada sekadar 'licik'",
+      "audience": "Keluarga dengan anak 5-10 tahun",
+      "why_interesting": "Cerita dikenal luas + twist moral",
+      "hook": "Kancil itu kecil. Tapi coba lihat sungainya... penuh buaya lapar.",
+      "platforms": [
+        "youtube_shorts",
+        "tiktok",
+        "instagram_reels"
+      ],
+      "duration": "60 detik",
+      "visual_potential": "Paper cut-out sungai berlapis, barisan buaya sebagai jembatan",
+      "keywords": [
+        "kancil dan buaya",
+        "dongeng anak"
+      ],
+      "difficulty": "sedang",
+      "scores": {
+        "trend_relevance": 7,
+        "hook_strength": 8,
+        "audience_fit": 9,
+        "retention_potential": 8,
+        "originality": 7,
+        "visual_potential": 9,
+        "production_ease": 7
+      },
+      "total": 78.5,
+      "code": "A"
+    },
+    {
+      "title": "Kancil itu cerdik atau curang?",
+      "premise": "Debat etika singkat: dua sudut pandang atas tipu daya Kancil.",
+      "content_type": "Comparison",
+      "angle": "Pertanyaan moral untuk orang tua",
+      "audience": "Orang tua",
+      "why_interesting": "Memancing diskusi di komentar",
+      "hook": "Kita diajari Kancil itu pintar. Tapi... dia bohong, kan?",
+      "platforms": [
+        "tiktok",
+        "instagram_reels"
+      ],
+      "duration": "45 detik",
+      "visual_potential": "Split screen tim Kancil vs tim Buaya",
+      "keywords": [
+        "kancil curang",
+        "dongeng kancil"
+      ],
+      "difficulty": "mudah",
+      "scores": {
+        "trend_relevance": 6,
+        "hook_strength": 9,
+        "audience_fit": 7,
+        "retention_potential": 7,
+        "originality": 8,
+        "visual_potential": 6,
+        "production_ease": 9
+      },
+      "total": 74.0,
+      "code": "B"
+    },
+    {
+      "title": "POV: kamu buaya ke-5 di barisan",
+      "premise": "Cerita versi buaya yang dihitung paling akhir.",
+      "content_type": "POV storytelling",
+      "angle": "Sudut pandang lawan",
+      "audience": "Remaja & dewasa muda",
+      "why_interesting": "Perspektif jarang dibahas, lucu",
+      "hook": "Aku buaya nomor lima. Dan aku yang paling lapar.",
+      "platforms": [
+        "tiktok",
+        "youtube_shorts"
+      ],
+      "duration": "30 detik",
+      "visual_potential": "Kamera dari mata buaya",
+      "keywords": [
+        "kancil dan buaya",
+        "pov"
+      ],
+      "difficulty": "sedang",
+      "scores": {
+        "trend_relevance": 7,
+        "hook_strength": 8,
+        "audience_fit": 6,
+        "retention_potential": 7,
+        "originality": 9,
+        "visual_potential": 7,
+        "production_ease": 6
+      },
+      "total": 71.5,
+      "code": "C"
+    },
+    {
+      "title": "Mini-series: 5 tipu daya Kancil",
+      "premise": "Serial lima episode, satu kecerdikan per episode.",
+      "content_type": "Mini-series",
+      "angle": "Format serial untuk retensi channel",
+      "audience": "Keluarga",
+      "why_interesting": "Mendorong penonton kembali",
+      "hook": "Tipu daya Kancil nomor satu: jembatan buaya.",
+      "platforms": [
+        "youtube_shorts",
+        "tiktok"
+      ],
+      "duration": "5 × 45 detik",
+      "visual_potential": "Gaya visual konsisten lintas episode",
+      "keywords": [
+        "dongeng kancil",
+        "seri dongeng"
+      ],
+      "difficulty": "sulit",
+      "scores": {
+        "trend_relevance": 6,
+        "hook_strength": 7,
+        "audience_fit": 8,
+        "retention_potential": 8,
+        "originality": 6,
+        "visual_potential": 8,
+        "production_ease": 4
+      },
+      "total": 68.0,
+      "code": "D"
+    },
+    {
+      "title": "Asal-usul dongeng Kancil di Nusantara",
+      "premise": "Dari mana cerita kancil berasal dan versi di berbagai daerah.",
+      "content_type": "Historical storytelling",
+      "angle": "Edukasi budaya",
+      "audience": "Umum",
+      "why_interesting": "Fakta budaya yang jarang diketahui (perlu verifikasi sumber)",
+      "hook": "Kancil bukan cuma ada di dongeng Jawa.",
+      "platforms": [
+        "youtube_shorts",
+        "youtube_long"
+      ],
+      "duration": "90 detik",
+      "visual_potential": "Peta Nusantara + ilustrasi naskah kuno",
+      "keywords": [
+        "asal usul dongeng kancil"
+      ],
+      "difficulty": "sulit",
+      "scores": {
+        "trend_relevance": 5,
+        "hook_strength": 6,
+        "audience_fit": 6,
+        "retention_potential": 6,
+        "originality": 8,
+        "visual_potential": 7,
+        "production_ease": 5
+      },
+      "total": 60.0,
+      "code": "E"
+    }
+  ],
+  "scoring_note": "Skor editorial 0-100 (bobot: tren 20, hook 20, audiens 15, retensi 15, orisinalitas 10, visual 10, kemudahan produksi 10). Bukan probabilitas viral."
+}

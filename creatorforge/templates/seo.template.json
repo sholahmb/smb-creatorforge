@@ -1,0 +1,26 @@
+{
+  "primary_keyword": "keyword utama dari riset",
+  "secondary_keywords": ["keyword pendukung 1", "keyword pendukung 2"],
+  "language": "id",
+  "platforms": {
+    "youtube_shorts": {
+      "titles": ["Opsi judul 1", "Opsi judul 2", "Opsi judul 3"],
+      "description": "1-2 kalimat pertama memuat keyword utama dan janji video.\n\nRingkasan, sumber/kredit, pengungkapan AI bila perlu.\n\n#hashtag1 #hashtag2 #hashtag3",
+      "tags": ["keyword utama", "variasi keyword"],
+      "hashtags": ["#hashtag1", "#hashtag2", "#hashtag3"]
+    },
+    "tiktok": {
+      "caption": "Hook di baris pertama + nilai/konteks + ajakan diskusi yang relevan",
+      "hashtags": ["#hashtag1", "#hashtag2", "#hashtag3"],
+      "cover_text": "≤5 kata"
+    },
+    "instagram_reels": {
+      "caption": "Caption Reels",
+      "hashtags": ["#hashtag1", "#hashtag2", "#hashtag3"],
+      "cover_text": "≤5 kata"
+    }
+  },
+  "pinned_comment": "Pertanyaan yang memicu diskusi bermakna",
+  "posting_notes": ["Catatan posting per platform"],
+  "ai_disclosure": "Kapan label AI/sintetis diperlukan untuk konten ini"
+}

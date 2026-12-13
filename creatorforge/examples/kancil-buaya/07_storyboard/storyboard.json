@@ -1,0 +1,747 @@
+{
+  "schema_version": "1.0",
+  "project_slug": "kancil-buaya",
+  "timing_source": "estimate",
+  "format": {
+    "aspect_ratio": "9:16",
+    "width": 1080,
+    "height": 1920,
+    "fps": 30
+  },
+  "audio": {
+    "voiceover": "04_audio/voiceover.wav",
+    "duration_s": 60.0,
+    "tail_s": 0.6,
+    "music": {
+      "file": "04_audio/music/bed.wav",
+      "gain_db": -20,
+      "duck": true
+    },
+    "music_direction": "Gamelan-inspired playful pluck + light percussion, 100-110 BPM. Calm intro (S01-S02), bouncy groove during the trick (S03-S07), short stop before the landing (S08), warm resolve on the moral (S11)."
+  },
+  "defaults": {
+    "transition": {
+      "type": "fade",
+      "duration": 0.3
+    },
+    "camera": {
+      "move": "ken_burns",
+      "intensity": 0.08
+    }
+  },
+  "scenes": [
+    {
+      "id": "S01",
+      "narration": "Kancil itu kecil. Tapi coba lihat sungainya... penuh buaya lapar.",
+      "narration_tagged": "[curious] Kancil itu kecil. Tapi coba lihat sungainya... penuh buaya lapar.",
+      "speaker": "NARATOR",
+      "purpose": "Hook: kontras makhluk kecil vs bahaya besar dalam 3 detik pertama",
+      "setting": "Tepi sungai tropis, pagi berkabut",
+      "camera": {
+        "shot": "wide",
+        "move": "push_in",
+        "intensity": 0.12,
+        "focus": {
+          "x": 0.5,
+          "y": 0.6
+        }
+      },
+      "layers": [
+        {
+          "asset_id": "BG_RIVERBANK_001",
+          "role": "background"
+        },
+        {
+          "asset_id": "CHAR_KANCIL_001_NEUTRAL",
+          "role": "character",
+          "position": {
+            "x": 0.3,
+            "y": 0.9,
+            "anchor": "bottom"
+          },
+          "scale": 0.3,
+          "enter": {
+            "type": "slide_right",
+            "duration": 0.5,
+            "delay": 0.1
+          },
+          "idle": "bob"
+        },
+        {
+          "asset_id": "FG_LEAVES_001",
+          "role": "foreground",
+          "fit": "cover",
+          "drift": {
+            "dx": -0.03,
+            "dy": 0
+          }
+        }
+      ],
+      "characters": [
+        {
+          "id": "KANCIL",
+          "expression": "neutral",
+          "action": "berdiri di tepi sungai"
+        }
+      ],
+      "character_movement": "Kancil masuk dari kiri lalu diam bernapas",
+      "environment_motion": "Daun foreground bergeser pelan (parallax)",
+      "transition_in": {
+        "type": "cut",
+        "duration": 0
+      },
+      "on_screen_text": {
+        "text": "Sungai penuh buaya",
+        "style": "title",
+        "position": "top",
+        "at": 1.6
+      },
+      "sfx": [
+        {
+          "file": "04_audio/sfx/whoosh.wav",
+          "at": 0.1,
+          "gain_db": -10,
+          "description": "whoosh masuk"
+        }
+      ],
+      "music_cue": "intro tenang",
+      "notes": "Hook harus terbaca tanpa suara: teks muncul saat kata 'buaya'.",
+      "start": 0.0,
+      "end": 5.67,
+      "duration": 5.67
+    },
+    {
+      "id": "S02",
+      "narration": "Di seberang, pohon timun lagi berbuah ranum. Kancil lapar banget. Masalahnya, nggak ada jembatan.",
+      "speaker": "NARATOR",
+      "purpose": "Tujuan & hambatan",
+      "setting": "Tepi seberang dengan pohon timun",
+      "camera": {
+        "shot": "wide",
+        "move": "pan_right",
+        "intensity": 0.1
+      },
+      "layers": [
+        {
+          "asset_id": "BG_FAR_BANK_001",
+          "role": "background"
+        },
+        {
+          "asset_id": "PROP_TIMUN_001",
+          "role": "prop",
+          "position": {
+            "x": 0.68,
+            "y": 0.62,
+            "anchor": "bottom"
+          },
+          "scale": 0.32,
+          "enter": {
+            "type": "pop",
+            "duration": 0.4,
+            "delay": 0.4
+          },
+          "idle": "sway"
+        }
+      ],
+      "characters": [],
+      "character_movement": "",
+      "environment_motion": "Pohon timun bergoyang pelan",
+      "transition_in": {
+        "type": "slideleft",
+        "duration": 0.3
+      },
+      "on_screen_text": null,
+      "sfx": [],
+      "music_cue": "intro tenang",
+      "notes": "",
+      "start": 5.67,
+      "end": 12.98,
+      "duration": 7.31
+    },
+    {
+      "id": "S03",
+      "narration": "Buaya! Kamu tahu nggak? Raja hutan lagi bagi-bagi daging buat kalian semua!",
+      "narration_tagged": "[mischievously] Buaya! Kamu tahu nggak? Raja hutan lagi bagi-bagi daging buat kalian semua!",
+      "speaker": "KANCIL",
+      "purpose": "Tipu daya dimulai",
+      "setting": "Tepi sungai",
+      "camera": {
+        "shot": "medium",
+        "move": "push_in",
+        "intensity": 0.08,
+        "focus": {
+          "x": 0.4,
+          "y": 0.6
+        }
+      },
+      "layers": [
+        {
+          "asset_id": "BG_RIVERBANK_001",
+          "role": "background"
+        },
+        {
+          "asset_id": "CHAR_KANCIL_003_MISCHIEVOUS",
+          "role": "character",
+          "position": {
+            "x": 0.38,
+            "y": 0.92,
+            "anchor": "bottom"
+          },
+          "scale": 0.42,
+          "enter": {
+            "type": "fade",
+            "duration": 0.25
+          },
+          "idle": "talk"
+        },
+        {
+          "asset_id": "FG_LEAVES_001",
+          "role": "foreground",
+          "fit": "cover",
+          "drift": {
+            "dx": 0.02,
+            "dy": 0
+          }
+        }
+      ],
+      "characters": [
+        {
+          "id": "KANCIL",
+          "expression": "mischievous",
+          "action": "berbicara ke arah sungai"
+        }
+      ],
+      "character_movement": "Mantul kecil saat bicara",
+      "environment_motion": "Daun bergeser",
+      "transition_in": {
+        "type": "fade",
+        "duration": 0.3
+      },
+      "on_screen_text": null,
+      "sfx": [],
+      "music_cue": "groove jenaka masuk",
+      "notes": "",
+      "start": 12.98,
+      "end": 19.31,
+      "duration": 6.33
+    },
+    {
+      "id": "S04",
+      "narration": "Serius? Terus, kami harus gimana?",
+      "narration_tagged": "[curious] Serius? Terus, kami harus gimana?",
+      "speaker": "BUAYA",
+      "purpose": "Reaksi lawan: buaya tergoda",
+      "setting": "Permukaan sungai",
+      "camera": {
+        "shot": "medium",
+        "move": "static",
+        "intensity": 0
+      },
+      "layers": [
+        {
+          "asset_id": "BG_RIVER_SIDE_001",
+          "role": "background"
+        },
+        {
+          "asset_id": "CHAR_BUAYA_001_CURIOUS",
+          "role": "character",
+          "position": {
+            "x": 0.55,
+            "y": 0.78,
+            "anchor": "bottom"
+          },
+          "scale": 0.3,
+          "enter": {
+            "type": "slide_up",
+            "duration": 0.45
+          },
+          "idle": "talk"
+        },
+        {
+          "asset_id": "FX_SPLASH_001",
+          "role": "vfx",
+          "position": {
+            "x": 0.55,
+            "y": 0.8,
+            "anchor": "bottom"
+          },
+          "scale": 0.2,
+          "enter": {
+            "type": "fade",
+            "duration": 0.15
+          },
+          "exit": {
+            "type": "fade",
+            "duration": 0.3
+          },
+          "end": 1.0
+        }
+      ],
+      "characters": [
+        {
+          "id": "BUAYA",
+          "expression": "curious",
+          "action": "muncul dari air"
+        }
+      ],
+      "character_movement": "Buaya naik dari air",
+      "environment_motion": "Percikan air",
+      "transition_in": {
+        "type": "fade",
+        "duration": 0.25
+      },
+      "on_screen_text": null,
+      "sfx": [
+        {
+          "file": "04_audio/sfx/splash.wav",
+          "at": 0.0,
+          "gain_db": -8,
+          "description": "percikan"
+        }
+      ],
+      "music_cue": "groove",
+      "notes": "",
+      "start": 19.31,
+      "end": 22.36,
+      "duration": 3.05
+    },
+    {
+      "id": "S05",
+      "narration": "Gampang. Berbaris yang rapi dari sini sampai seberang. Aku hitung satu-satu, biar jatahnya pas.",
+      "speaker": "KANCIL",
+      "purpose": "Instruksi tipuan",
+      "setting": "Tepi sungai",
+      "camera": {
+        "shot": "medium",
+        "move": "ken_burns",
+        "intensity": 0.06
+      },
+      "layers": [
+        {
+          "asset_id": "BG_RIVERBANK_001",
+          "role": "background",
+          "flip": true
+        },
+        {
+          "asset_id": "CHAR_KANCIL_002_THINKING",
+          "role": "character",
+          "position": {
+            "x": 0.62,
+            "y": 0.92,
+            "anchor": "bottom"
+          },
+          "scale": 0.42,
+          "enter": {
+            "type": "fade",
+            "duration": 0.25
+          },
+          "idle": "talk"
+        }
+      ],
+      "characters": [
+        {
+          "id": "KANCIL",
+          "expression": "thinking",
+          "action": "menunjuk ke seberang"
+        }
+      ],
+      "character_movement": "Mantul kecil saat bicara",
+      "environment_motion": "",
+      "transition_in": {
+        "type": "fade",
+        "duration": 0.25
+      },
+      "on_screen_text": null,
+      "sfx": [],
+      "music_cue": "groove",
+      "notes": "",
+      "start": 22.36,
+      "end": 29.56,
+      "duration": 7.2
+    },
+    {
+      "id": "S06",
+      "narration": "Buaya-buaya itu langsung berjajar, dari tepi sini sampai tepi sana. Kancil melompat dari punggung ke punggung, sambil pura-pura menghitung.",
+      "speaker": "NARATOR",
+      "purpose": "Aksi utama",
+      "setting": "Sungai dari samping, buaya berbaris",
+      "camera": {
+        "shot": "wide",
+        "move": "pan_right",
+        "intensity": 0.12
+      },
+      "layers": [
+        {
+          "asset_id": "BG_RIVER_SIDE_001",
+          "role": "background"
+        },
+        {
+          "asset_id": "CHAR_BUAYA_002_ROW",
+          "role": "character",
+          "fit": "width",
+          "scale": 1.1,
+          "position": {
+            "x": 0.5,
+            "y": 0.86,
+            "anchor": "bottom"
+          },
+          "enter": {
+            "type": "slide_up",
+            "duration": 0.5
+          }
+        },
+        {
+          "asset_id": "CHAR_KANCIL_004_JUMPING",
+          "role": "character",
+          "position": {
+            "x": 0.15,
+            "y": 0.66,
+            "anchor": "bottom"
+          },
+          "scale": 0.26,
+          "enter": {
+            "type": "fade",
+            "duration": 0.2
+          },
+          "idle": "hover",
+          "drift": {
+            "dx": 0.55,
+            "dy": 0
+          },
+          "start": 1.0
+        }
+      ],
+      "characters": [
+        {
+          "id": "BUAYA",
+          "expression": "neutral",
+          "action": "berbaris"
+        },
+        {
+          "id": "KANCIL",
+          "expression": "happy",
+          "action": "melompat"
+        }
+      ],
+      "character_movement": "Kancil melayang/melompat ke kanan",
+      "environment_motion": "Riak air",
+      "transition_in": {
+        "type": "wipeleft",
+        "duration": 0.3
+      },
+      "on_screen_text": null,
+      "sfx": [
+        {
+          "file": "04_audio/sfx/boing.wav",
+          "at": 1.2,
+          "gain_db": -12,
+          "description": "lompatan"
+        }
+      ],
+      "music_cue": "groove naik",
+      "notes": "",
+      "start": 29.56,
+      "end": 38.73,
+      "duration": 9.16
+    },
+    {
+      "id": "S07",
+      "narration": "Satu... dua... tiga... empat... lima!",
+      "narration_tagged": "[playfully] Satu... dua... tiga... empat... lima!",
+      "speaker": "KANCIL",
+      "purpose": "Ritme komedi: hitungan",
+      "setting": "Sungai dari samping",
+      "camera": {
+        "shot": "medium",
+        "move": "push_in",
+        "intensity": 0.1
+      },
+      "layers": [
+        {
+          "asset_id": "BG_RIVER_SIDE_001",
+          "role": "background"
+        },
+        {
+          "asset_id": "CHAR_BUAYA_002_ROW",
+          "role": "character",
+          "fit": "width",
+          "scale": 1.1,
+          "position": {
+            "x": 0.5,
+            "y": 0.86,
+            "anchor": "bottom"
+          }
+        },
+        {
+          "asset_id": "CHAR_KANCIL_004_JUMPING",
+          "role": "character",
+          "position": {
+            "x": 0.6,
+            "y": 0.66,
+            "anchor": "bottom"
+          },
+          "scale": 0.26,
+          "idle": "hover",
+          "drift": {
+            "dx": 0.25,
+            "dy": 0
+          }
+        }
+      ],
+      "characters": [
+        {
+          "id": "KANCIL",
+          "expression": "playful",
+          "action": "melompat sambil menghitung"
+        }
+      ],
+      "character_movement": "Lompat",
+      "environment_motion": "",
+      "transition_in": {
+        "type": "cut",
+        "duration": 0
+      },
+      "on_screen_text": {
+        "text": "1… 2… 3… 4… 5!",
+        "style": "highlight",
+        "position": "upper",
+        "at": 0.2
+      },
+      "sfx": [],
+      "music_cue": "groove",
+      "notes": "Angka muncul mengikuti hitungan bila memakai editor; renderer menampilkan satu kartu.",
+      "start": 38.73,
+      "end": 43.64,
+      "duration": 4.91
+    },
+    {
+      "id": "S08",
+      "narration": "Hup! Kaki kecilnya mendarat di tanah seberang.",
+      "narration_tagged": "[short pause] Hup! Kaki kecilnya mendarat di tanah seberang.",
+      "speaker": "NARATOR",
+      "purpose": "Resolusi aksi",
+      "setting": "Tepi seberang",
+      "camera": {
+        "shot": "medium",
+        "move": "pull_out",
+        "intensity": 0.1
+      },
+      "layers": [
+        {
+          "asset_id": "BG_FAR_BANK_001",
+          "role": "background"
+        },
+        {
+          "asset_id": "CHAR_KANCIL_001_NEUTRAL",
+          "role": "character",
+          "position": {
+            "x": 0.45,
+            "y": 0.9,
+            "anchor": "bottom"
+          },
+          "scale": 0.32,
+          "enter": {
+            "type": "slide_down",
+            "duration": 0.45
+          },
+          "idle": "bob"
+        }
+      ],
+      "characters": [
+        {
+          "id": "KANCIL",
+          "expression": "neutral",
+          "action": "mendarat"
+        }
+      ],
+      "character_movement": "Turun lalu diam",
+      "environment_motion": "",
+      "transition_in": {
+        "type": "fade",
+        "duration": 0.3
+      },
+      "on_screen_text": null,
+      "sfx": [
+        {
+          "file": "04_audio/sfx/thud.wav",
+          "at": 0.4,
+          "gain_db": -10,
+          "description": "mendarat"
+        }
+      ],
+      "music_cue": "musik berhenti sejenak",
+      "notes": "",
+      "start": 43.64,
+      "end": 47.78,
+      "duration": 4.15
+    },
+    {
+      "id": "S09",
+      "narration": "Lho? Dagingnya mana?",
+      "narration_tagged": "[surprised] Lho? Dagingnya mana?",
+      "speaker": "BUAYA",
+      "purpose": "Twist dari sudut buaya",
+      "setting": "Permukaan sungai",
+      "camera": {
+        "shot": "close-up",
+        "move": "push_in",
+        "intensity": 0.15
+      },
+      "layers": [
+        {
+          "asset_id": "BG_RIVER_SIDE_001",
+          "role": "background"
+        },
+        {
+          "asset_id": "CHAR_BUAYA_003_SURPRISED",
+          "role": "character",
+          "position": {
+            "x": 0.5,
+            "y": 0.82,
+            "anchor": "bottom"
+          },
+          "scale": 0.36,
+          "enter": {
+            "type": "pop",
+            "duration": 0.25
+          },
+          "idle": "shake"
+        }
+      ],
+      "characters": [
+        {
+          "id": "BUAYA",
+          "expression": "surprised",
+          "action": "menoleh bingung"
+        }
+      ],
+      "character_movement": "Getar kaget",
+      "environment_motion": "",
+      "transition_in": {
+        "type": "fade",
+        "duration": 0.2
+      },
+      "on_screen_text": null,
+      "sfx": [],
+      "music_cue": "hit kecil",
+      "notes": "",
+      "start": 47.78,
+      "end": 49.85,
+      "duration": 2.07
+    },
+    {
+      "id": "S10",
+      "narration": "Nggak ada daging hari ini. Makasih jembatannya!",
+      "narration_tagged": "[laughs] Nggak ada daging hari ini. Makasih jembatannya!",
+      "speaker": "KANCIL",
+      "purpose": "Punchline",
+      "setting": "Tepi seberang",
+      "camera": {
+        "shot": "medium",
+        "move": "ken_burns",
+        "intensity": 0.08
+      },
+      "layers": [
+        {
+          "asset_id": "BG_FAR_BANK_001",
+          "role": "background"
+        },
+        {
+          "asset_id": "CHAR_KANCIL_005_LAUGHING",
+          "role": "character",
+          "position": {
+            "x": 0.5,
+            "y": 0.92,
+            "anchor": "bottom"
+          },
+          "scale": 0.42,
+          "enter": {
+            "type": "fade",
+            "duration": 0.2
+          },
+          "exit": {
+            "type": "slide_right",
+            "duration": 0.5
+          },
+          "idle": "talk"
+        }
+      ],
+      "characters": [
+        {
+          "id": "KANCIL",
+          "expression": "laughing",
+          "action": "tertawa lalu pergi"
+        }
+      ],
+      "character_movement": "Tertawa, keluar ke kanan",
+      "environment_motion": "",
+      "transition_in": {
+        "type": "fade",
+        "duration": 0.25
+      },
+      "on_screen_text": null,
+      "sfx": [],
+      "music_cue": "groove kembali",
+      "notes": "",
+      "start": 49.85,
+      "end": 53.56,
+      "duration": 3.71
+    },
+    {
+      "id": "S11",
+      "narration": "Buaya-buaya itu nggak kalah karena lemah. Mereka kalah... karena nggak pernah bertanya.",
+      "narration_tagged": "[warm] Buaya-buaya itu nggak kalah karena lemah. Mereka kalah... karena nggak pernah bertanya.",
+      "speaker": "NARATOR",
+      "purpose": "Payoff / pesan moral",
+      "setting": "Sungai senja",
+      "camera": {
+        "shot": "wide",
+        "move": "pull_out",
+        "intensity": 0.12
+      },
+      "layers": [
+        {
+          "asset_id": "BG_RIVER_SIDE_001",
+          "role": "background"
+        },
+        {
+          "asset_id": "CHAR_BUAYA_002_ROW",
+          "role": "character",
+          "fit": "width",
+          "scale": 1.1,
+          "position": {
+            "x": 0.5,
+            "y": 0.86,
+            "anchor": "bottom"
+          },
+          "opacity": 0.9
+        }
+      ],
+      "characters": [
+        {
+          "id": "BUAYA",
+          "expression": "confused",
+          "action": "masih berbaris"
+        }
+      ],
+      "character_movement": "",
+      "environment_motion": "Cahaya senja",
+      "transition_in": {
+        "type": "fadeblack",
+        "duration": 0.4
+      },
+      "on_screen_text": {
+        "text": "Yang menang: yang bertanya",
+        "style": "label",
+        "position": "upper",
+        "at": 2.2
+      },
+      "sfx": [],
+      "music_cue": "resolusi hangat",
+      "notes": "",
+      "start": 53.56,
+      "end": 60.0,
+      "duration": 6.44
+    }
+  ]
+}

@@ -1,0 +1,47 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "CreatorForge SEO and publishing kit",
+  "type": "object",
+  "required": ["primary_keyword", "platforms"],
+  "properties": {
+    "primary_keyword": {"type": "string", "minLength": 2},
+    "secondary_keywords": {"type": "array", "items": {"type": "string"}},
+    "language": {"type": "string"},
+    "platforms": {
+      "type": "object",
+      "properties": {
+        "youtube_shorts": {"$ref": "#/definitions/youtube"},
+        "youtube_long": {"$ref": "#/definitions/youtube"},
+        "tiktok": {"$ref": "#/definitions/social"},
+        "instagram_reels": {"$ref": "#/definitions/social"},
+        "facebook_reels": {"$ref": "#/definitions/social"}
+      }
+    },
+    "pinned_comment": {"type": "string"},
+    "posting_notes": {"type": "array", "items": {"type": "string"}},
+    "ai_disclosure": {"type": "string"}
+  },
+  "definitions": {
+    "youtube": {
+      "type": "object",
+      "required": ["titles", "description"],
+      "properties": {
+        "titles": {"type": "array", "minItems": 1, "items": {"type": "string"}},
+        "description": {"type": "string"},
+        "tags": {"type": "array", "items": {"type": "string"}},
+        "hashtags": {"type": "array", "items": {"type": "string"}},
+        "chapters": {"type": "array", "items": {"type": "object"}}
+      }
+    },
+    "social": {
+      "type": "object",
+      "required": ["caption"],
+      "properties": {
+        "caption": {"type": "string"},
+        "hashtags": {"type": "array", "items": {"type": "string"}},
+        "cover_text": {"type": "string"},
+        "on_screen_keywords": {"type": "array", "items": {"type": "string"}}
+      }
+    }
+  }
+}

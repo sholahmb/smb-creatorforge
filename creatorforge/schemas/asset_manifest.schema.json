@@ -1,0 +1,59 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "CreatorForge visual asset manifest",
+  "type": "object",
+  "required": ["schema_version", "assets"],
+  "properties": {
+    "schema_version": {"type": "string"},
+    "project_slug": {"type": "string"},
+    "style_bible_ref": {"type": "string"},
+    "style_anchor": {"type": "string"},
+    "global_negative": {"type": "string"},
+    "defaults": {"type": "object"},
+    "characters": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "name", "master_prompt"],
+        "properties": {
+          "id": {"type": "string", "pattern": "^[A-Z0-9_]+$"},
+          "name": {"type": "string"},
+          "master_prompt": {"type": "string", "minLength": 20},
+          "reference_asset": {"type": "string"},
+          "scale_reference": {"type": "string"}
+        }
+      }
+    },
+    "assets": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["asset_id", "category", "description", "prompt"],
+        "properties": {
+          "asset_id": {"type": "string", "pattern": "^(CHAR|EXP|POSE|BG|FG|MG|PROP|DIAG|FX|ATM|TXT|THUMB|BRAND|REF)_[A-Z0-9]+(_[A-Z0-9]+)*$"},
+          "file": {"type": "string"},
+          "category": {"type": "string", "enum": ["character", "expression", "pose", "reference_sheet", "background", "foreground", "midground", "prop", "diagram", "vfx", "atmosphere", "text_overlay", "thumbnail", "branding"]},
+          "description": {"type": "string"},
+          "story_function": {"type": "string"},
+          "scenes": {"type": "array", "items": {"type": "string"}},
+          "character_ref": {"type": ["string", "null"]},
+          "prompt": {"type": "string"},
+          "negative_prompt": {"type": "string"},
+          "art_style": {"type": "string"},
+          "camera_angle": {"type": "string"},
+          "composition": {"type": "string"},
+          "lighting": {"type": "string"},
+          "background_requirements": {"type": "string"},
+          "aspect_ratio": {"type": "string"},
+          "resolution": {"type": "string", "pattern": "^[0-9]{2,5}x[0-9]{2,5}$"},
+          "transparent": {"type": "boolean"},
+          "motion": {"type": "string"},
+          "status": {"type": "string", "enum": ["planned", "prompted", "generated", "uploaded", "placeholder", "approved", "rejected"]},
+          "source": {"type": "string"},
+          "seed": {"type": ["integer", "string", "null"]},
+          "notes": {"type": "string"}
+        }
+      }
+    }
+  }
+}

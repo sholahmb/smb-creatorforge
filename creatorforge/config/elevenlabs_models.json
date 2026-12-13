@@ -1,0 +1,82 @@
+{
+  "_comment": "Known ElevenLabs TTS models. ElevenLabs ships new models often: before choosing a model, list the models available to the user's account (python3 scripts/cf_elevenlabs.py models) or check https://elevenlabs.io/docs/overview/models. Entries with status 'reported' have not been confirmed against the official model list by this skill's author.",
+  "last_reviewed": "2026-12",
+  "default_expressive_model": "eleven_v3",
+  "default_stable_model": "eleven_multilingual_v2",
+  "models": {
+    "eleven_v4": {
+      "label": "Eleven v4",
+      "status": "reported",
+      "audio_tags": true,
+      "ssml_break": false,
+      "dialogue": true,
+      "max_chars": 10000,
+      "max_chars_note": "Sumber berbeda menyebut 10.000 hingga 100.000 karakter per request. Cek dokumentasi resmi / endpoint /v1/models.",
+      "credits_per_char": 1.0,
+      "notes": "Model ekspresif generasi baru yang dilaporkan menggantikan v3 sebagai rekomendasi umum. Verifikasi model_id persisnya sebelum dipakai."
+    },
+    "eleven_v3": {
+      "label": "Eleven v3",
+      "status": "verified",
+      "audio_tags": true,
+      "ssml_break": false,
+      "dialogue": true,
+      "max_chars": 5000,
+      "credits_per_char": 1.0,
+      "languages": "70+",
+      "notes": "Paling ekspresif untuk storytelling. Gunakan audio tags [..], tanda baca, elipsis, dan kapitalisasi untuk mengatur delivery. Tidak mendukung SSML <break>. Butuh beberapa kali generate untuk hasil terbaik."
+    },
+    "eleven_multilingual_v2": {
+      "label": "Eleven Multilingual v2",
+      "status": "verified",
+      "audio_tags": false,
+      "ssml_break": true,
+      "dialogue": false,
+      "max_chars": 10000,
+      "credits_per_char": 1.0,
+      "languages": "29",
+      "notes": "Stabil dan konsisten untuk narasi panjang. Audio tag [..] akan dibaca sebagai teks: hapus atau ubah menjadi tanda baca / <break time=\"0.5s\" />."
+    },
+    "eleven_flash_v2_5": {
+      "label": "Eleven Flash v2.5",
+      "status": "verified",
+      "audio_tags": false,
+      "ssml_break": true,
+      "dialogue": false,
+      "max_chars": 40000,
+      "credits_per_char": 0.5,
+      "languages": "32",
+      "notes": "Latensi sangat rendah, kualitas ekspresi di bawah v3/multilingual v2. Cocok untuk draft cepat."
+    },
+    "eleven_turbo_v2_5": {
+      "label": "Eleven Turbo v2.5",
+      "status": "verified",
+      "audio_tags": false,
+      "ssml_break": true,
+      "dialogue": false,
+      "max_chars": 40000,
+      "credits_per_char": 0.5,
+      "languages": "32",
+      "notes": "Seimbang antara kualitas dan latensi."
+    }
+  },
+  "common_audio_tags": {
+    "emotion": ["happy", "sad", "excited", "curious", "surprised", "serious", "angry", "nervous", "calm", "warm", "sarcastic", "mischievously", "thoughtful", "proud", "relieved", "disappointed"],
+    "delivery": ["whispers", "softly", "shouts", "slowly", "quickly", "dramatic tone", "deadpan", "playfully", "hesitant", "matter-of-fact"],
+    "non_verbal": ["laughs", "chuckles", "giggles", "sighs", "exhales", "gasps", "gulps", "clears throat", "inhales deeply"],
+    "pacing": ["pause", "short pause", "long pause"]
+  },
+  "tag_guidance": {
+    "max_tags_per_100_words": 6,
+    "warn_consecutive_sentences_with_tags": 3,
+    "notes": "Audio tag di v3/v4 adalah instruksi bahasa alami, bukan daftar tertutup. Tag umum di atas adalah titik awal; uji pada voice yang dipilih karena respons tag berbeda per voice."
+  },
+  "voice_settings_presets": {
+    "narration_stable": {"stability": 0.5, "similarity_boost": 0.75, "style": 0.0, "use_speaker_boost": true},
+    "storytelling_expressive": {"stability": 0.35, "similarity_boost": 0.75, "style": 0.35, "use_speaker_boost": true},
+    "children_warm": {"stability": 0.45, "similarity_boost": 0.8, "style": 0.25, "use_speaker_boost": true},
+    "v3_creative": {"stability": 0.0, "note": "Di v3, stability efektif dipilih sebagai Creative (0.0) / Natural (0.5) / Robust (1.0)."},
+    "v3_natural": {"stability": 0.5},
+    "v3_robust": {"stability": 1.0}
+  }
+}

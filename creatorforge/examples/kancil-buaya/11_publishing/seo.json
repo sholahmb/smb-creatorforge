@@ -1,0 +1,34 @@
+{
+  "primary_keyword": "kancil dan buaya",
+  "secondary_keywords": ["dongeng kancil", "cerita anak", "dongeng sebelum tidur", "fabel indonesia", "cerita rakyat"],
+  "language": "id",
+  "platforms": {
+    "youtube_shorts": {
+      "titles": [
+        "Kancil dan Buaya: Tipu Daya Jembatan 60 Detik",
+        "Kancil dan Buaya — Kenapa Buaya Bisa Kalah?",
+        "Dongeng Kancil dan Buaya Versi Paper Cut"
+      ],
+      "description": "Kancil dan buaya dalam 60 detik: Kancil butuh menyeberang sungai, buaya butuh makan. Siapa yang lebih cerdik? Dongeng fabel Indonesia dengan animasi kertas untuk anak dan keluarga.\n\nPesan cerita: jangan langsung percaya — biasakan bertanya.\n\n#kancildanbuaya #dongenganak #fabelindonesia",
+      "tags": ["kancil dan buaya", "dongeng kancil", "dongeng anak", "cerita rakyat indonesia", "fabel", "dongeng sebelum tidur", "animasi kertas"],
+      "hashtags": ["#kancildanbuaya", "#dongenganak", "#fabelindonesia"]
+    },
+    "tiktok": {
+      "caption": "Kancil dan buaya: siapa yang sebenarnya kalah? 🐊 Dongeng 60 detik buat nemenin anak sebelum tidur. Kamu dulu tim Kancil atau tim Buaya?",
+      "hashtags": ["#kancildanbuaya", "#dongenganak", "#ceritaanak", "#fabel"],
+      "cover_text": "Buaya DITIPU?"
+    },
+    "instagram_reels": {
+      "caption": "Kancil dan buaya dalam 60 detik 🐊✨ Pesan buat si kecil: jangan langsung percaya, biasakan bertanya. Simpan buat dongeng malam ini!",
+      "hashtags": ["#kancildanbuaya", "#dongenganak", "#ceritaanak"],
+      "cover_text": "Buaya DITIPU?"
+    }
+  },
+  "pinned_comment": "Menurut kamu, Kancil itu cerdik atau curang? Tulis di komentar 👇",
+  "posting_notes": [
+    "Unggah master 9:16 1080x1920 yang sama ke ketiga platform; ganti caption per platform.",
+    "Jika channel/target anak: atur setelan audiens 'made for kids' di YouTube sesuai aturan COPPA.",
+    "Uji 2 thumbnail/cover (A dan B) bila fitur test tersedia."
+  ],
+  "ai_disclosure": "Visual dibuat dengan bantuan AI dalam gaya ilustrasi (bukan realistis) dan suara narator memakai TTS. Label AI/sintetis tidak wajib untuk animasi jelas-tidak-realistis di sebagian besar platform, tetapi aktifkan bila platform memintanya untuk suara sintetis."
+}

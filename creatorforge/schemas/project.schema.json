@@ -1,0 +1,60 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "CreatorForge project configuration",
+  "type": "object",
+  "required": ["schema_version", "project", "mode", "language", "stage", "decisions"],
+  "properties": {
+    "schema_version": {"type": "string"},
+    "project": {
+      "type": "object",
+      "required": ["id", "slug", "title", "created_at"],
+      "properties": {
+        "id": {"type": "string", "minLength": 3},
+        "slug": {"type": "string", "pattern": "^[a-z0-9][a-z0-9-]{1,80}$"},
+        "title": {"type": "string"},
+        "created_at": {"type": "string"},
+        "updated_at": {"type": "string"}
+      }
+    },
+    "mode": {"type": "string", "enum": ["guided", "quick", "autopilot"]},
+    "language": {"type": "string", "minLength": 2},
+    "locale": {"type": "object", "properties": {"country": {"type": "string"}, "region_note": {"type": "string"}}},
+    "input": {
+      "type": "object",
+      "properties": {
+        "type": {"type": "string", "enum": ["keyword", "idea", "theme", "question", "article", "image", "topic", "script", "product", "other"]},
+        "raw": {"type": "string"}
+      }
+    },
+    "stage": {
+      "type": "object",
+      "required": ["current"],
+      "properties": {
+        "current": {"type": "integer", "minimum": 0, "maximum": 18},
+        "completed": {"type": "array", "items": {"type": "integer"}},
+        "gates": {"type": "object"}
+      }
+    },
+    "decisions": {
+      "type": "object",
+      "properties": {
+        "concept": {"type": ["object", "null"]},
+        "narrative_style": {"type": ["array", "string", "null"]},
+        "audience": {"type": ["string", "null"]},
+        "platforms": {"type": ["array", "null"], "items": {"type": "string", "enum": ["youtube_shorts", "youtube_long", "tiktok", "instagram_reels", "facebook_reels", "multi_platform"]}},
+        "duration_s": {"type": ["number", "null"], "minimum": 5, "maximum": 7200},
+        "aspect_ratio": {"type": ["string", "null"], "pattern": "^[0-9]{1,2}:[0-9]{1,2}$"},
+        "goal": {"type": ["string", "null"]},
+        "story_structure": {"type": ["string", "null"]},
+        "art_style": {"type": ["string", "null"]},
+        "voice": {"type": ["object", "null"]},
+        "music": {"type": ["object", "null"]}
+      }
+    },
+    "tools": {"type": "object"},
+    "files": {"type": "object"},
+    "approvals": {"type": "array", "items": {"type": "object", "required": ["what", "at"]}},
+    "notes": {"type": "array", "items": {"type": "string"}},
+    "history": {"type": "array"}
+  }
+}

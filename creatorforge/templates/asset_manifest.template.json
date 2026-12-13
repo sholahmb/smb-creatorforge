@@ -1,0 +1,60 @@
+{
+  "schema_version": "1.0",
+  "project_slug": "slug-proyek",
+  "style_bible_ref": "05_visual/style_bible.md",
+  "style_anchor": "style anchor prompt from the Visual Style Bible (English)",
+  "global_negative": "text, letters, watermark, logo, signature, extra limbs, extra fingers, deformed anatomy, cropped body, blurry",
+  "defaults": {"aspect_ratio": "9:16", "resolution": "1080x1920"},
+  "characters": [
+    {
+      "id": "HERO",
+      "name": "Nama tokoh",
+      "master_prompt": "Full visual identity of the character in English: species/type, body shape, proportions, colours with HEX, distinctive marks, what it does NOT have",
+      "reference_asset": "REF_HERO_001_SHEET",
+      "scale_reference": "Relative scale to other characters"
+    }
+  ],
+  "assets": [
+    {
+      "asset_id": "REF_HERO_001_SHEET",
+      "category": "reference_sheet",
+      "description": "Reference sheet tokoh",
+      "story_function": "Jangkar identitas untuk semua aset tokoh",
+      "character_ref": "HERO",
+      "prompt": "character reference sheet: front view, side view, back view, three-quarter view, full body, row of facial expressions, plain light background, consistent proportions",
+      "aspect_ratio": "16:9",
+      "resolution": "2048x1152",
+      "transparent": false,
+      "status": "planned"
+    },
+    {
+      "asset_id": "CHAR_HERO_001_NEUTRAL",
+      "category": "character",
+      "description": "Tokoh berdiri netral",
+      "story_function": "Perkenalan",
+      "character_ref": "HERO",
+      "prompt": "standing in a relaxed neutral pose, three-quarter view, looking at the viewer",
+      "camera_angle": "eye-level",
+      "composition": "full body centered with generous margin",
+      "lighting": "soft key light from upper left",
+      "aspect_ratio": "3:4",
+      "resolution": "1200x1600",
+      "transparent": true,
+      "motion": "slides in, idle bob",
+      "status": "planned"
+    },
+    {
+      "asset_id": "BG_LOCATION_001",
+      "category": "background",
+      "description": "Latar lokasi utama",
+      "story_function": "Setting scene pembuka",
+      "prompt": "wide establishing view of the location, empty scene",
+      "background_requirements": "no characters, open space in the lower third for characters, consistent horizon line",
+      "aspect_ratio": "9:16",
+      "resolution": "1080x1920",
+      "transparent": false,
+      "motion": "camera push in",
+      "status": "planned"
+    }
+  ]
+}

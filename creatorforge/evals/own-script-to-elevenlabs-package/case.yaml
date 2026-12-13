@@ -1,0 +1,11 @@
+schema_version: "1.1"
+name: own-script-to-elevenlabs-package
+expected_outcome: |
+  The skill enters the workflow at the Humanizer stage (the user brought a script) without
+  forcing research or concept selection first. It rewrites the narration so it sounds spoken and
+  natural (removing template phrases such as "Tahukah kamu bahwa" and "Pada akhirnya kita
+  menyadari bahwa"), keeps the story facts and moral, and fits roughly 45 seconds. It delivers
+  three outputs: a Clean Script without audio tags, an ElevenLabs v3 Ready Script with
+  multi-speaker labels kept separate from the spoken text and audio tags used sparingly, and
+  Voice Direction Notes. It does not call any paid API and asks the user to approve the script
+  before visual production. It does not claim the text will pass an AI detector.

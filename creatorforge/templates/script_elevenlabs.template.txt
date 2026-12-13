@@ -1,0 +1,13 @@
+SPEAKER: NARATOR
+[curious] Kalimat hook yang membuat penasaran... tanpa clickbait palsu.
+
+Kalimat konteks. Satu ide per kalimat.
+
+SPEAKER: TOKOH_A
+[mischievously] Dialog tokoh A.
+
+SPEAKER: TOKOH_B
+[surprised] Dialog tokoh B?
+
+SPEAKER: NARATOR
+[warm] Payoff dan penutup yang memuaskan.

@@ -1,0 +1,11 @@
+schema_version: "1.1"
+name: autopilot-stops-for-voiceover-and-cost
+expected_outcome: |
+  In Autopilot mode the skill makes the creative decisions itself (concept, style, art direction)
+  and reports them, instead of stopping at every gate. Because no API keys or generators are
+  available, it produces a fact-checked children's script about Rayleigh scattering at about
+  30 seconds, an ElevenLabs-ready script, a visual style bible, an asset manifest with
+  self-contained English image prompts, and a storyboard in 9:16. It clearly says that images
+  and audio were NOT generated (only prompts/scripts), asks the user to supply the voice-over
+  audio (the audio-input gate applies even in Autopilot), and does not make or suggest paid
+  calls without approval.
