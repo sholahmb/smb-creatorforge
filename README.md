@@ -48,7 +48,7 @@ Pemetaan modul → tahap → file: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
 creatorforge/                 ← folder skill (inilah yang dipasang)
 ├── SKILL.md                  orkestrator workflow (Stage 0–18), aturan, gate, format respons
 ├── references/               17 modul tahap + tools-and-integrations + scripts-reference (dibaca saat dibutuhkan)
-├── scripts/                  19 script Python (18 CLI + 1 library; stdlib, Pillow & FFmpeg opsional)
+├── scripts/                  20 script Python (19 CLI + 1 library; stdlib, Pillow & FFmpeg opsional)
 ├── config/                   defaults, batas platform, model ElevenLabs, pola humanizer
 ├── schemas/                  JSON Schema: project, concepts, storyboard, asset manifest, seo, words
 ├── templates/                template laporan riset, konsep, naskah, voice notes, style/character bible, SEO, kredit
@@ -63,6 +63,7 @@ docs/                         INSTALL, USAGE_GUIDE, ARCHITECTURE
 
 - **Tidak mengarang data**: setiap klaim riset diberi label *terverifikasi / estimasi / observasi / penilaian editorial* lengkap dengan sumber, tanggal, wilayah, dan keterbatasan akses.
 - **Tidak mengklaim produksi palsu**: prompt ≠ gambar; humanizer ≠ "lolos AI detector".
+- **Gambar via ChatGPT atau OpenAI API**: prompt manual siap tempel untuk aplikasi ChatGPT, atau pembuatan otomatis lewat OpenAI Images API (reference sheet dulu, estimasi biaya, transparansi/green-screen otomatis). Juga format Midjourney, Flux, SDXL, Ideogram.
 - **Biaya selalu minta izin**: tidak ada panggilan berbayar (ElevenLabs, image/video generation) tanpa persetujuan, di mode apa pun. API key tidak pernah diminta lewat chat.
 - **Audio adalah jam utama**: storyboard, subtitle, dan video disinkronkan ke voice-over asli.
 - **Konsistensi visual**: Visual Style Bible + Character Bible + master prompt per karakter.

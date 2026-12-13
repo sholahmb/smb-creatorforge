@@ -1,0 +1,94 @@
+{
+  "_comment": "Image generator settings. OpenAI changes image models and prices often: list the models on the user's account first (python3 scripts/cf_openai_images.py models) and check https://platform.openai.com/docs/guides/image-generation and the pricing page. 'reported' = from secondary sources, not confirmed by this skill's author. Prices are rough per-image estimates for planning only.",
+  "last_reviewed": "2026-12",
+  "openai": {
+    "base_url": "https://api.openai.com",
+    "default_model": "gpt-image-2",
+    "default_quality": "medium",
+    "max_images_per_run": 20,
+    "models": {
+      "gpt-image-1": {
+        "status": "verified",
+        "size_mode": "fixed",
+        "sizes": ["1024x1024", "1536x1024", "1024x1536"],
+        "transparent_background": true,
+        "reference_images": true,
+        "input_fidelity": true,
+        "usd_per_image_1024": {"low": 0.011, "medium": 0.042, "high": 0.167},
+        "notes": "Generasi lama; ukuran tetap 1:1, 3:2, 2:3. Mendukung background transparent (PNG/WebP) dan edit dengan beberapa gambar referensi."
+      },
+      "gpt-image-1-mini": {
+        "status": "reported",
+        "size_mode": "fixed",
+        "sizes": ["1024x1024", "1536x1024", "1024x1536"],
+        "transparent_background": true,
+        "reference_images": true,
+        "input_fidelity": false,
+        "usd_per_image_1024": {"low": 0.005, "medium": 0.011, "high": 0.036},
+        "notes": "Versi hemat; cocok untuk draf/animatic."
+      },
+      "gpt-image-2": {
+        "status": "reported",
+        "size_mode": "custom",
+        "size_multiple": 16,
+        "max_long_edge": 3840,
+        "max_ratio": 3.0,
+        "transparent_background": true,
+        "transparent_note": "Dilaporkan tersedia sebagai preview sejak 2026-08-20, hanya PNG/WebP. Jika ditolak API, script otomatis meminta latar hijau polos lalu menghapusnya (cutout).",
+        "reference_images": true,
+        "input_fidelity": false,
+        "usd_per_image_1024": {"low": 0.006, "medium": 0.053, "high": 0.211},
+        "notes": "Ukuran bebas (kelipatan 16). Dilaporkan dijadwalkan deprecated akhir 2026 — cek daftar model akun."
+      },
+      "gpt-image-2.5": {
+        "status": "reported",
+        "size_mode": "custom",
+        "size_multiple": 16,
+        "max_long_edge": 3840,
+        "max_ratio": 3.0,
+        "transparent_background": true,
+        "reference_images": true,
+        "input_fidelity": false,
+        "usd_per_image_1024": {"low": 0.006, "medium": 0.053, "high": 0.211},
+        "notes": "Dilaporkan sumber pihak ketiga; verifikasi model_id & harga."
+      },
+      "gpt-image-2.6": {
+        "status": "reported",
+        "size_mode": "custom",
+        "size_multiple": 16,
+        "max_long_edge": 3840,
+        "max_ratio": 3.0,
+        "transparent_background": true,
+        "reference_images": true,
+        "input_fidelity": false,
+        "usd_per_image_1024": {"low": 0.006, "medium": 0.053, "high": 0.211},
+        "notes": "Dilaporkan sumber pihak ketiga; verifikasi model_id & harga."
+      }
+    },
+    "unknown_model_defaults": {
+      "status": "unknown",
+      "size_mode": "fixed",
+      "sizes": ["1024x1024", "1536x1024", "1024x1536"],
+      "transparent_background": false,
+      "reference_images": true,
+      "input_fidelity": false,
+      "usd_per_image_1024": {"low": 0.02, "medium": 0.06, "high": 0.25}
+    }
+  },
+  "chatgpt_manual": {
+    "orientations": {
+      "portrait": "Portrait orientation (vertical, tall image)",
+      "landscape": "Landscape orientation (horizontal, wide image)",
+      "square": "Square image (1:1)"
+    },
+    "transparent_instruction": "Transparent background PNG. If you cannot make the background transparent, use a perfectly flat solid pure green (#00FF00) background with no shadow, no gradient and no floor — never draw a grey-and-white checkerboard pattern.",
+    "reference_instruction": "Use the attached reference image {file} for {name}: keep the exact same face, colours, markings, proportions and art style.",
+    "no_text_instruction": "Do not add any text, letters, captions or watermark to the image.",
+    "notes": [
+      "Gunakan satu percakapan ChatGPT untuk satu proyek agar gaya & karakter konsisten.",
+      "Unggah reference sheet yang sudah disetujui sebelum membuat aset karakter.",
+      "Satu gambar per pesan; unduh sebagai PNG.",
+      "ChatGPT menawarkan rasio potret/lanskap/persegi; latar 9:16 dibuat potret lalu dipotong renderer — taruh elemen penting di tengah."
+    ]
+  }
+}

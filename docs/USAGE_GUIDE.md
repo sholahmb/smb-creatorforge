@@ -38,13 +38,25 @@ Ganti kapan saja: "lanjut autopilot", "aku mau pilih sendiri".
 
 Semua tetap berjalan: Anda menerima naskah siap salin ke ElevenLabs, prompt gambar siap salin ke generator pilihan Anda (Midjourney, SDXL, Flux, DALL·E, Ideogram, dll.), storyboard, dan shot list. Setelah Anda mengunggah audio & gambar, skill menyinkronkan dan merender videonya (bila FFmpeg tersedia) atau menyiapkan paket untuk CapCut/Premiere/DaVinci.
 
-## 5. Tips
+## 5. Membuat gambar dengan ChatGPT / OpenAI
+
+Di tahap aset visual, skill menawarkan pilihan:
+
+| Opsi | Cara | Biaya |
+|---|---|---|
+| **A. Otomatis — OpenAI API** | Set `OPENAI_API_KEY`. Skill membuat reference sheet karakter → Anda setujui → aset lain dibuat otomatis dari sheet itu, disimpan dengan nama file yang benar. | Per gambar, ditagih di akun API OpenAI; estimasi ditampilkan dan harus Anda setujui dulu |
+| **B. Manual — aplikasi ChatGPT** | Skill memberi `prompts_chatgpt.md` (prompt siap tempel + rasio + file referensi yang dilampirkan) dan `chatgpt_session_starter.txt`. Anda generate di ChatGPT, unduh PNG, unggah ke Claude. | Kuota langganan ChatGPT Anda |
+| C. Generator lain | Prompt format Midjourney/Flux/SDXL/Ideogram | sesuai layanan |
+
+Langganan ChatGPT Plus/Pro **bukan** API key — API ditagih terpisah di platform.openai.com.
+
+## 6. Tips
 
 - Sebut platform & durasi di pesan pertama agar tidak ditanya.
 - Unggah gambar dengan latar polos/green screen bila generator Anda tidak mendukung transparansi; skill bisa menghapus latarnya.
 - Revisi naskah setelah audio dibuat berarti audio harus dibuat ulang — setujui naskah dengan teliti.
 - Skor konsep adalah penilaian editorial, bukan jaminan viral.
 
-## 6. Folder proyek
+## 7. Folder proyek
 
 Lihat `creatorforge/references/scripts-reference.md` (bagian "Struktur folder proyek") dan contoh di `creatorforge/examples/kancil-buaya/`.

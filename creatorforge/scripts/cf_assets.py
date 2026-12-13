@@ -12,7 +12,11 @@ Subcommands
                 animatic can be rendered before final art exists (needs Pillow;
                 characters get a transparent background).
   prompts       Export image prompts for a generator: generic | midjourney |
-                sdxl | flux | dalle | ideogram. Writes Markdown + CSV + JSON.
+                sdxl | flux | dalle | ideogram | openai | chatgpt. Writes Markdown + CSV + JSON.
+                chatgpt = manual use in the ChatGPT app: natural-language prompts,
+                orientation, reference-image instruction, transparency fallback,
+                plus chatgpt_session_starter.txt and a step-by-step guide.
+  set-status    Set status of one or more assets (e.g. approve a reference sheet).
   link          Attach an uploaded/generated file to an asset id and set status.
   cutout        Remove a flat/green-screen background from a generated image
                 (for generators without transparency): key colour from the
@@ -25,6 +29,8 @@ Usage
   cf_assets.py check 05_visual/asset_manifest.json --root PROJECT_DIR
   cf_assets.py placeholders 05_visual/asset_manifest.json --root PROJECT_DIR [--only-missing]
   cf_assets.py prompts 05_visual/asset_manifest.json --generator midjourney --outdir 05_visual/prompts
+  cf_assets.py prompts 05_visual/asset_manifest.json --generator chatgpt --outdir 05_visual/prompts
+  cf_assets.py set-status 05_visual/asset_manifest.json REF_KANCIL_001_SHEET approved
   cf_assets.py link 05_visual/asset_manifest.json CHAR_KANCIL_001_NEUTRAL path/to/file.png --root PROJECT_DIR --status uploaded
   cf_assets.py cutout raw/kancil_green.png --out 06_assets/characters/CHAR_KANCIL_001_NEUTRAL.png [--color auto|#00FF00]
                [--tolerance 60] [--softness 30] [--mode auto|flood|global] [--feather 1.0] [--trim 24]
@@ -249,10 +255,66 @@ GEN_SUFFIX = {
     "flux": lambda a, ar: "",
     "dalle": lambda a, ar: "",
     "ideogram": lambda a, ar: "",
+    "chatgpt": lambda a, ar: "",   # manual ChatGPT image generation (handled in build_chatgpt_prompt)
+    "openai": lambda a, ar: "",    # OpenAI Images API (cf_openai_images.py)
 }
 
 
+def orientation(ar: str) -> str:
+    try:
+        w, h = (float(x) for x in ar.split(":"))
+    except ValueError:
+        return "square"
+    r = w / h
+    return "portrait" if r < 0.95 else "landscape" if r > 1.05 else "square"
+
+
+def reference_file(man: dict, a: dict) -> str | None:
+    """File of the approved/available reference sheet of the asset's character (None for the sheet itself)."""
+    if a.get("category") == "reference_sheet" or not a.get("character_ref"):
+        return None
+    char = next((c for c in man.get("characters", []) if c["id"] == a["character_ref"]), None)
+    if not char or not char.get("reference_asset"):
+        return None
+    ref = next((x for x in man.get("assets", []) if x["asset_id"] == char["reference_asset"]), None)
+    return (ref.get("file") or default_file(ref)) if ref else None
+
+
+def build_chatgpt_prompt(man: dict, a: dict) -> dict:
+    """Natural-language prompt for manual use in the ChatGPT app (one image per message)."""
+    cm = config("image_generators")["chatgpt_manual"]
+    chars = {c["id"]: c for c in man.get("characters", [])}
+    ar = a.get("aspect_ratio") or man.get("defaults", {}).get("aspect_ratio", "1:1")
+    transparent = a.get("transparent", a["category"] in TRANSPARENT_CATEGORIES)
+    lines = ["Create one image.", "", "Subject: " + a["prompt"].strip().rstrip(".") + "."]
+    char = chars.get(a.get("character_ref") or "")
+    if char and char["master_prompt"][:40] not in a["prompt"]:
+        lines.append("Character identity: " + char["master_prompt"].strip().rstrip(".") + ".")
+    if man.get("style_anchor"):
+        lines.append("Art style: " + man["style_anchor"].strip().rstrip(".") + ".")
+    cam = "; ".join(a[k] for k in ("camera_angle", "composition", "lighting") if a.get(k))
+    if cam:
+        lines.append("Camera & lighting: " + cam + ".")
+    ref = reference_file(man, a)
+    if ref and char:
+        lines.append(cm["reference_instruction"].format(file=Path(ref).name, name=char.get("name", char["id"])))
+    lines.append(cm["orientations"][orientation(ar)] + (f" — final use {ar}; keep important elements in the centre." if ar not in ("1:1", "2:3", "3:2") else "."))
+    if transparent:
+        lines.append("Full body completely inside the frame with generous margin on every side; nothing cropped. " + cm["transparent_instruction"])
+    elif a.get("background_requirements"):
+        lines.append("Background: " + a["background_requirements"].rstrip(".") + ".")
+    lines.append(cm["no_text_instruction"])
+    negative = ", ".join(x for x in [a.get("negative_prompt", ""), man.get("global_negative", "")] if x).strip(", ")
+    if negative:
+        lines.append("Avoid: " + negative + ".")
+    return {"asset_id": a["asset_id"], "file": a.get("file", default_file(a)), "category": a["category"], "aspect_ratio": ar,
+            "resolution": a.get("resolution", ""), "transparent": transparent, "seed": a.get("seed"), "negative": "",
+            "reference_file": ref or "", "chatgpt_orientation": orientation(ar), "prompt": "\n".join(lines)}
+
+
 def build_prompt(man: dict, a: dict, generator: str) -> dict:
+    if generator == "chatgpt":
+        return build_chatgpt_prompt(man, a)
     chars = {c["id"]: c for c in man.get("characters", [])}
     parts = [a["prompt"].strip()]
     if a.get("character_ref") in chars and chars[a["character_ref"]]["master_prompt"][:40] not in a["prompt"]:
@@ -272,7 +334,7 @@ def build_prompt(man: dict, a: dict, generator: str) -> dict:
     prompt = ", ".join(p.rstrip(". ") for p in parts if p)
     entry = {"asset_id": a["asset_id"], "file": a.get("file", default_file(a)), "category": a["category"], "aspect_ratio": ar,
              "resolution": a.get("resolution", ""), "transparent": transparent, "seed": a.get("seed"), "negative": negative}
-    if generator in ("dalle", "ideogram") and negative:
+    if generator in ("dalle", "ideogram", "openai") and negative:
         prompt += f". Avoid: {negative}"
         entry["negative"] = ""
     entry["prompt"] = prompt + GEN_SUFFIX.get(generator, GEN_SUFFIX["generic"])(entry, ar)
@@ -289,20 +351,42 @@ def cmd_prompts(args) -> None:
     entries.sort(key=lambda e: (order.index(e["category"]) if e["category"] in order else 99, e["asset_id"]))
     save_json(out / f"prompts_{args.generator}.json", entries)
     with (out / f"prompts_{args.generator}.csv").open("w", newline="", encoding="utf-8") as fh:
-        w = csv.DictWriter(fh, fieldnames=["asset_id", "file", "category", "aspect_ratio", "resolution", "transparent", "seed", "prompt", "negative"])
+        w = csv.DictWriter(fh, fieldnames=["asset_id", "file", "category", "aspect_ratio", "resolution", "transparent", "seed", "prompt", "negative"],
+                           extrasaction="ignore")
         w.writeheader()
         for e in entries:
             w.writerow(e)
     lines = [f"# Image prompts — {args.generator}", "",
              "Urutan kerja: buat reference sheet karakter dulu → setujui → gunakan sebagai referensi (image-to-image / character reference) untuk semua pose & ekspresi.",
              "Simpan setiap hasil dengan nama file persis seperti kolom *file*.", ""]
+    if args.generator == "chatgpt":
+        cm = config("image_generators")["chatgpt_manual"]
+        starter = ("I will ask you for a series of images for one video project. Keep ONE consistent art style for all of them: "
+                   + (man.get("style_anchor", "").strip().rstrip(".") or "the style I describe") + ". "
+                   "Rules for every image: one image per message; no text, letters or watermark in the image; "
+                   "when I attach a character reference image, keep that character identical (face, colours, markings, proportions); "
+                   "when I ask for a transparent background, give a real transparent PNG, or a flat solid pure green (#00FF00) "
+                   "background if transparency is not possible — never a drawn checkerboard. Reply 'OK' and wait for my first request.")
+        write_text(out / "chatgpt_session_starter.txt", starter + "\n")
+        lines += ["## Cara memakai di ChatGPT (manual)", "",
+                  "1. Buka **satu** percakapan baru di ChatGPT khusus proyek ini; tempel isi `chatgpt_session_starter.txt` sebagai pesan pertama.",
+                  "2. Kerjakan berurutan dari atas: **reference sheet dulu**, tunjukkan hasilnya ke Claude untuk disetujui.",
+                  "3. Untuk aset karakter: lampirkan file reference sheet yang disebut di prompt, lalu tempel prompt-nya.",
+                  "4. Satu gambar per pesan. Unduh PNG, lalu unggah ke Claude sambil menyebut Asset ID (Claude menamai & memeriksa file).",
+                  "5. Hasil berlatar hijau/putih polos → Claude menghapus latarnya (`cf_assets.py cutout`). Pola kotak-kotak palsu → minta ulang dengan latar hijau polos.",
+                  "6. Karakter berubah? Minta ChatGPT *mengedit* gambar yang sudah benar daripada membuat baru.", ""]
+        lines += [f"- {n}" for n in cm["notes"]] + [""]
     cur = None
     for e in entries:
         if e["category"] != cur:
             cur = e["category"]
             lines += [f"## {cur}", ""]
-        lines += [f"### {e['asset_id']}", f"- File: `{e['file']}` · AR {e['aspect_ratio']} · {e['resolution'] or 'res bebas'} · transparan: {'ya' if e['transparent'] else 'tidak'}",
-                  "", "```text", e["prompt"], "```"]
+        lines += [f"### {e['asset_id']}", f"- File: `{e['file']}` · AR {e['aspect_ratio']} · {e['resolution'] or 'res bebas'} · transparan: {'ya' if e['transparent'] else 'tidak'}"]
+        if e.get("reference_file"):
+            lines.append(f"- Lampirkan referensi: `{e['reference_file']}`")
+        if e.get("chatgpt_orientation"):
+            lines.append(f"- Pilih rasio di ChatGPT: **{e['chatgpt_orientation']}**")
+        lines += ["", "```text", e["prompt"], "```"]
         if e.get("negative"):
             lines += ["Negative prompt:", "```text", e["negative"], "```"]
         lines.append("")
@@ -337,6 +421,16 @@ def cmd_link(args) -> None:
 
 
 def cmd_cutout(args) -> None:
+    cutout_image(args.file, args.out, color=args.color, tolerance=args.tolerance, softness=args.softness, mode=args.mode,
+                 feather=args.feather, trim=args.trim, despill=not args.no_despill)
+
+
+def cutout_image(file, out, color="auto", tolerance=48, softness=36, mode="auto", feather=1.0, trim=None,
+                 despill=True) -> Path:
+    """Remove a flat background; returns the output path (always .png)."""
+    from types import SimpleNamespace
+    args = SimpleNamespace(file=file, out=out, color=color, tolerance=tolerance, softness=softness, mode=mode,
+                           feather=feather, trim=trim, no_despill=not despill)
     if not pillow_available():
         fail("Pillow is required (pip install pillow).")
     from PIL import Image, ImageChops, ImageDraw, ImageFilter
@@ -397,12 +491,30 @@ def cmd_cutout(args) -> None:
     out.save(dest)
     removed = 100 - 100 * alpha.point(lambda v: 255 if v > 20 else 0).histogram()[255] / (w * h)
     ok(f"{dest} ({out.size[0]}x{out.size[1]}, key {'#%02X%02X%02X' % key}, mode {mode}, ~{removed:.0f}% background removed)")
-    if spread > 90 and not args.color:
+    if spread > 90 and args.color in (None, "", "auto"):
         warn("Border colour is not uniform — the background may not be flat. Check the result; consider --color or a real matting tool.")
     edge = bbox[0] == 0 or bbox[1] == 0 or bbox[2] == w or bbox[3] == h
     if edge:
         warn("Subject touches the image edge — it may be cut off. Regenerate with more margin if limbs are cropped.")
     print("Periksa hasilnya secara visual (tepi rambut/bulu, area berwarna mirip latar). Untuk hasil profesional gunakan tool matting/remove-background khusus.")
+    return dest
+
+
+def cmd_set_status(args) -> None:
+    man = load_json(args.manifest)
+    ids = [x.strip() for x in args.asset_ids.split(",") if x.strip()]
+    found = 0
+    for a in man.get("assets", []):
+        if a["asset_id"] in ids:
+            a["status"] = args.status
+            if args.note:
+                a["notes"] = (a.get("notes", "") + " " + args.note).strip()
+            found += 1
+    missing = set(ids) - {a["asset_id"] for a in man.get("assets", [])}
+    if missing:
+        warn(f"Not in manifest: {', '.join(sorted(missing))}")
+    save_json(args.manifest, man)
+    ok(f"{found} asset(s) → {args.status}")
 
 
 def main() -> None:
@@ -414,6 +526,9 @@ def main() -> None:
     p = sub.add_parser("prompts"); p.add_argument("manifest"); p.add_argument("--generator", default="generic", choices=list(GEN_SUFFIX)); p.add_argument("--outdir", required=True); p.set_defaults(func=cmd_prompts)
     p = sub.add_parser("link"); p.add_argument("manifest"); p.add_argument("asset_id"); p.add_argument("file"); p.add_argument("--root", default=".")
     p.add_argument("--status", default="uploaded", choices=["generated", "uploaded", "approved"]); p.add_argument("--source"); p.set_defaults(func=cmd_link)
+    p = sub.add_parser("set-status"); p.add_argument("manifest"); p.add_argument("asset_ids", help="comma-separated")
+    p.add_argument("status", choices=["planned", "prompted", "generated", "uploaded", "placeholder", "approved", "rejected"])
+    p.add_argument("--note"); p.set_defaults(func=cmd_set_status)
     p = sub.add_parser("cutout"); p.add_argument("file"); p.add_argument("--out", required=True); p.add_argument("--color", default="auto")
     p.add_argument("--tolerance", type=int, default=48); p.add_argument("--softness", type=int, default=36)
     p.add_argument("--mode", default="auto", choices=["auto", "flood", "global"]); p.add_argument("--feather", type=float, default=1.0)

@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.1.0 — 2026-12-13
+
+- **OpenAI Images API (otomatis)**: `scripts/cf_openai_images.py` — `models` (gratis), `generate` dari asset manifest dan `one`. Dry run dengan estimasi USD sebelum `--yes`; reference sheet dibuat & disetujui dulu lalu aset karakter dibuat dari sheet (endpoint edits); latar transparan native atau green-screen + cutout otomatis; ukuran dipilih per model (tetap 1024-an atau bebas kelipatan 16); retry 429/5xx; batas `--max-images`.
+- **ChatGPT manual**: `cf_assets.py prompts --generator chatgpt` → prompt bahasa alami per aset (rasio portrait/landscape/square, file referensi yang dilampirkan, cadangan latar hijau, larangan pola kotak-kotak & teks) + `chatgpt_session_starter.txt` + panduan langkah.
+- `cf_assets.py set-status` (menyetujui/menolak aset) dan `cutout_image()` yang bisa dipakai ulang; perbaikan peringatan latar tidak seragam di `cutout`.
+- `config/image_generators.json` (model, ukuran, estimasi harga, status verified/reported).
+- Stage 9 menawarkan pilihan jalur gambar A–D; dokumentasi & 3 unit test baru (termasuk API tiruan lokal).
+
 ## 1.0.0 — 2026-12-13
 
 Rilis pertama.

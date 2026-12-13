@@ -34,6 +34,7 @@ Unggah folder `creatorforge/` (atau ZIP-nya) sebagai custom skill sesuai dokumen
 | FFmpeg ≥4.3 (dengan libass, libx264) | analisis audio, render video, subtitle burn-in | `apt install ffmpeg` / `brew install ffmpeg` / ffmpeg.org |
 | Whisper / faster-whisper | word timing lokal gratis | `pip install faster-whisper` |
 | ElevenLabs API key | TTS langsung + timestamp (berbayar, selalu minta izin) | set env `ELEVENLABS_API_KEY` — jangan tempel di chat |
+| OpenAI API key | pembuatan gambar otomatis (berbayar, selalu minta izin) | buat key di platform.openai.com (tagihan terpisah dari langganan ChatGPT), set env `OPENAI_API_KEY` — jangan tempel di chat |
 | Web search / connector | riset tren | aktifkan di aplikasi Claude |
 
 Cek kemampuan lingkungan: `python3 creatorforge/scripts/cf_render.py check`.

@@ -215,6 +215,142 @@ class TestImages(unittest.TestCase):
                 self.assertEqual(im.size, (1280, 720))
 
 
+class _MockOpenAI:
+    """Tiny local stand-in for the OpenAI Images API (no network, no cost)."""
+
+    def __init__(self):
+        import base64
+        import io
+        import re
+        import threading
+        from http.server import BaseHTTPRequestHandler, HTTPServer
+        self.log = []
+        log = self.log
+
+        def png(size, transparent):
+            from PIL import Image, ImageDraw
+            w, h = (max(16, int(x) // 8) for x in size.split("x"))
+            im = Image.new("RGBA", (w, h), (0, 0, 0, 0) if transparent else (0, 255, 0, 255))
+            ImageDraw.Draw(im).ellipse([w * .25, h * .25, w * .75, h * .75], fill=(180, 110, 60, 255))
+            b = io.BytesIO()
+            im.save(b, "PNG")
+            return base64.b64encode(b.getvalue()).decode()
+
+        class H(BaseHTTPRequestHandler):
+            def log_message(self, *a):
+                pass
+
+            def _send(self, obj):
+                d = json.dumps(obj).encode()
+                self.send_response(200)
+                self.send_header("Content-Type", "application/json")
+                self.send_header("Content-Length", str(len(d)))
+                self.end_headers()
+                self.wfile.write(d)
+
+            def do_GET(self):
+                self._send({"data": [{"id": "gpt-image-2"}, {"id": "gpt-4o"}]})
+
+            def do_POST(self):
+                body = self.rfile.read(int(self.headers["Content-Length"]))
+                if self.path.endswith("/generations"):
+                    f = json.loads(body)
+                    size, bg, has_ref = f["size"], f.get("background"), False
+                else:
+                    txt = body.decode("latin-1")
+                    size = re.search(r'name="size"\r\n\r\n([^\r]+)', txt).group(1)
+                    m = re.search(r'name="background"\r\n\r\n([^\r]+)', txt)
+                    bg, has_ref = (m.group(1) if m else None), 'name="image[]"' in txt
+                log.append({"path": self.path, "size": size, "bg": bg, "ref": has_ref,
+                            "auth": self.headers.get("Authorization") == "Bearer test-key"})
+                self._send({"data": [{"b64_json": png(size, bg == "transparent")}]})
+
+        self.srv = HTTPServer(("127.0.0.1", 0), H)
+        self.url = f"http://127.0.0.1:{self.srv.server_port}"
+        threading.Thread(target=self.srv.serve_forever, daemon=True).start()
+
+    def close(self):
+        self.srv.shutdown()
+        self.srv.server_close()
+
+
+@unittest.skipUnless(HAS_PIL, "Pillow not installed")
+class TestImageGenerators(unittest.TestCase):
+    def test_chatgpt_manual_prompts(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            proj = Path(tmp) / "p"
+            shutil.copytree(EXAMPLE, proj)
+            out = proj / "05_visual/prompts"
+            r = run_script("cf_assets.py", "prompts", str(proj / "05_visual/asset_manifest.json"), "--generator", "chatgpt", "--outdir", str(out))
+            self.assertEqual(r.returncode, 0, r.stderr)
+            entries = {e["asset_id"]: e for e in json.loads((out / "prompts_chatgpt.json").read_text(encoding="utf-8"))}
+            ch = entries["CHAR_KANCIL_001_NEUTRAL"]
+            self.assertEqual(ch["chatgpt_orientation"], "portrait")
+            self.assertIn("REF_KANCIL_001_SHEET", ch["reference_file"])
+            self.assertIn("#00FF00", ch["prompt"])
+            self.assertIn("checkerboard", ch["prompt"])
+            self.assertEqual(entries["REF_KANCIL_001_SHEET"]["chatgpt_orientation"], "landscape")
+            self.assertTrue((out / "chatgpt_session_starter.txt").exists())
+            self.assertIn("Cara memakai di ChatGPT", (out / "prompts_chatgpt.md").read_text(encoding="utf-8"))
+
+    def test_openai_dry_run_needs_no_key_and_blocks_characters(self):
+        import os
+        env = {k: v for k, v in os.environ.items() if k != "OPENAI_API_KEY"}
+        r = subprocess.run([sys.executable, str(SCRIPTS / "cf_openai_images.py"), "generate",
+                            str(EXAMPLE / "05_visual/asset_manifest.json"), "--root", str(EXAMPLE)],
+                           capture_output=True, text=True, env=env)
+        self.assertEqual(r.returncode, 0, r.stderr)
+        plan = json.loads(r.stdout[r.stdout.index("{"): r.stdout.rindex("}") + 1])
+        self.assertTrue(plan["dry_run"])
+        ids = [i["asset_id"] for i in plan["items"]]
+        self.assertIn("REF_KANCIL_001_SHEET", ids)
+        self.assertNotIn("CHAR_KANCIL_001_NEUTRAL", ids)          # waits for the reference sheet
+        self.assertIn("CHAR_KANCIL_001_NEUTRAL", plan["skipped_until_reference_ready"])
+        self.assertGreater(plan["estimated_usd_total"], 0)
+
+    def test_openai_generate_against_mock_api(self):
+        import os
+        from PIL import Image
+        mock = _MockOpenAI()
+        try:
+            with tempfile.TemporaryDirectory() as tmp:
+                proj = Path(tmp) / "p"
+                shutil.copytree(EXAMPLE, proj)
+                man = proj / "05_visual/asset_manifest.json"
+                env = dict(os.environ, OPENAI_API_KEY="test-key", NO_PROXY="127.0.0.1,localhost", no_proxy="127.0.0.1,localhost")
+
+                def gen(*extra):
+                    return subprocess.run([sys.executable, str(SCRIPTS / "cf_openai_images.py"), "--base-url", mock.url,
+                                           "generate", str(man), "--root", str(proj), *extra],
+                                          capture_output=True, text=True, env=env)
+
+                r = gen("--category", "reference_sheet", "--yes")
+                self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+                self.assertTrue((proj / "06_assets/characters/reference/REF_KANCIL_001_SHEET.png").exists())
+                # not approved yet → character is skipped
+                r = gen("--assets", "CHAR_KANCIL_001_NEUTRAL", "--yes")
+                self.assertIn("not approved", r.stderr + r.stdout)
+                self.assertFalse((proj / "06_assets/characters/CHAR_KANCIL_001_NEUTRAL.png").exists())
+                run_script("cf_assets.py", "set-status", str(man), "REF_KANCIL_001_SHEET", "approved")
+                r = gen("--assets", "CHAR_KANCIL_001_NEUTRAL", "--yes")
+                self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+                last = mock.log[-1]
+                self.assertTrue(last["path"].endswith("/edits") and last["ref"] and last["bg"] == "transparent" and last["auth"])
+                with Image.open(proj / "06_assets/characters/CHAR_KANCIL_001_NEUTRAL.png") as im:
+                    self.assertEqual(im.getpixel((0, 0))[3], 0)
+                # green-screen fallback is keyed out automatically
+                r = gen("--assets", "PROP_TIMUN_001", "--green-screen", "--yes")
+                self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+                with Image.open(proj / "06_assets/props/PROP_TIMUN_001.png") as im:
+                    self.assertEqual(im.getpixel((0, 0))[3], 0)
+                m = json.loads(man.read_text(encoding="utf-8"))
+                st = {a["asset_id"]: a for a in m["assets"]}
+                self.assertEqual(st["CHAR_KANCIL_001_NEUTRAL"]["status"], "generated")
+                self.assertTrue(st["CHAR_KANCIL_001_NEUTRAL"]["source"].startswith("openai:"))
+        finally:
+            mock.close()
+
+
 @unittest.skipUnless(HAS_FFMPEG, "FFmpeg not installed")
 class TestRenderCheck(unittest.TestCase):
     def test_render_check_reports_ffmpeg(self):

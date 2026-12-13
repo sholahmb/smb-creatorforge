@@ -38,9 +38,13 @@ Semua script: Python 3.9+ stdlib; **Pillow** untuk gambar (placeholder, cutout, 
 | `cf_assets.py` | `sync manifest.json storyboard.json` (aset storyboard ↔ manifest, isi `scenes`) |
 | | `check manifest.json --root P [--strict]` (ID, prompt, file, transparansi, terpotong, resolusi) |
 | | `placeholders manifest.json --root P [--only-missing]` (gambar label untuk animatic) |
-| | `prompts manifest.json --generator generic|midjourney|sdxl|flux|dalle|ideogram --outdir 05_visual/prompts` (MD + CSV + JSON) |
+| | `prompts manifest.json --generator generic|midjourney|sdxl|flux|dalle|ideogram|openai|chatgpt --outdir 05_visual/prompts` (MD + CSV + JSON) |
 | | `link manifest.json ASSET_ID file.png --root P [--status uploaded|generated|approved] [--source "..."]` |
+| | `prompts … --generator chatgpt` → prompt manual ChatGPT + `chatgpt_session_starter.txt` + panduan |
+| | `set-status manifest.json ID[,ID] approved|rejected|… [--note]` (mis. menyetujui reference sheet) |
 | | `cutout in.png --out 06_assets/characters/ID.png [--color auto|#00FF00] [--tolerance 48] [--softness 36] [--mode auto|flood|global] [--feather 1] [--trim 24]` (hapus latar polos/green screen) |
+
+| `cf_openai_images.py` | gratis: `models` — **berbayar (dry run tanpa `--yes`)**: `generate manifest.json --root P [--category reference_sheet] [--assets ID,ID] [--force] [--quality low|medium|high] [--model M] [--green-screen] [--no-reference] [--max-images 20] [--yes]` · `one --prompt "..." --out f.png [--aspect 9:16] [--reference ref.png] [--transparent] [--yes]` · key: env `OPENAI_API_KEY` atau `--key-file` |
 
 ## Storyboard & sinkronisasi
 

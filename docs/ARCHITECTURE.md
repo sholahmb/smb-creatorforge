@@ -20,7 +20,7 @@
 | ElevenLabs Voice-over Director | 6 | 06-voice-elevenlabs.md | cf_voice.py, cf_elevenlabs.py |
 | Art Direction | 7 | 07-art-direction.md | – |
 | Character Consistency | 8 | 08-character-consistency.md | cf_assets.py |
-| Visual Asset & Image Prompt Generator | 9 | 09-visual-assets.md | cf_assets.py |
+| Visual Asset & Image Prompt Generator | 9 | 09-visual-assets.md | cf_assets.py, cf_openai_images.py |
 | Storyboard Generator | 10 | 10-storyboard.md | cf_storyboard.py |
 | Motion Design Director | 11 | 11-motion-design.md | (cf_render.py presets) |
 | Audio Analysis & Synchronization | 12 | 12-audio-sync.md | cf_audio.py, cf_sync.py |
@@ -55,7 +55,7 @@ Per scene: background → `zoompan` (supersample 2×, easing smoothstep) → ove
 ## Keputusan desain
 
 - **Stdlib-first**: semua script jalan di Python polos; Pillow/FFmpeg hanya untuk fitur gambar/video, dengan fallback dan pesan jelas.
-- **Dry-run default** untuk panggilan berbayar (`--yes` wajib) agar kebijakan "minta izin biaya" juga ditegakkan di level script.
+- **Dry-run default** untuk panggilan berbayar ElevenLabs & OpenAI (`--yes` wajib); `cf_openai_images.py` juga menolak membuat aset karakter sebelum reference sheet ada & disetujui agar kebijakan "minta izin biaya" juga ditegakkan di level script.
 - **Tidak ada angka karangan**: `cf_research.py` hanya melaporkan apa yang dikembalikan endpoint publik dan mencatat kegagalan akses sebagai keterbatasan.
 - **Validasi lintas file** (`cf_validate.py --project`) menangkap ketidakcocokan sebelum render mahal.
 

@@ -89,10 +89,40 @@ Aturan:
 
 ## 6. Generate vs. paket prompt
 
-1. Tunjukkan daftar aset (tabel ID, kategori, scene, deskripsi) + estimasi jumlah generate & biaya bila generator berbayar → minta persetujuan (gate `visual_plan`).
-2. **Jika image generation tersedia** (tool/MCP/connector yang benar-benar terdeteksi) **dan** disetujui: generate reference sheet dulu → setujui → generate sisanya dengan referensi. Simpan dengan nama file sesuai ID; `cf_assets.py link ... --status generated --source "<tool/model>"`.
-3. **Jika tidak tersedia**: ekspor `cf_assets.py prompts --generator <pilihan> --outdir 05_visual/prompts` (MD untuk dibaca, CSV untuk batch, JSON untuk otomasi) dan minta pengguna mengunggah hasilnya. Katakan dengan jelas bahwa **yang dibuat adalah prompt, bukan gambar**.
-4. Sambil menunggu, buat placeholder (`cf_assets.py placeholders`) dan render animatic untuk cek timing.
+Tunjukkan daftar aset (tabel ID, kategori, scene, deskripsi) → minta persetujuan rencana visual (gate `visual_plan`). Lalu tawarkan jalur pembuatan gambar sesuai yang tersedia:
+
+```
+Bagaimana gambar akan dibuat?
+A. Otomatis via OpenAI API — perlu OPENAI_API_KEY (tagihan API terpisah dari langganan ChatGPT); estimasi biaya ditampilkan dulu.
+B. Manual di ChatGPT — saya siapkan prompt siap tempel + panduan; Anda unggah hasilnya.
+C. Generator lain (Midjourney, Flux, SDXL, Ideogram, …) — prompt dalam format generator itu.
+D. Tool/connector gambar yang terhubung di sesi ini (bila terdeteksi).
+⭐ Rekomendasi: <A bila key tersedia, B bila pengguna punya ChatGPT, D bila ada tool> — alasan singkat.
+```
+Simpan pilihan: `cf_project.py set P decisions.image_generator='"openai_api|chatgpt_manual|midjourney|…"'`.
+
+### 6a. Otomatis — OpenAI Images API (`cf_openai_images.py`)
+1. Cek model akun (gratis): `cf_openai_images.py models`. Nama model, ukuran, dan harga berubah — `config/image_generators.json` hanya titik awal (lihat `status`).
+2. **Reference sheet dulu**: `cf_openai_images.py generate 05_visual/asset_manifest.json --root P --category reference_sheet` → tampilkan *dry run* (jumlah gambar, ukuran, kualitas, estimasi USD) → setelah pengguna setuju ulangi dengan `--yes`.
+3. Tunjukkan sheet ke pengguna. Setelah disetujui: `cf_assets.py set-status 05_visual/asset_manifest.json REF_<CHAR>_001_SHEET approved`. Script **menolak** membuat aset karakter dari sheet yang belum disetujui atau belum ada (kecuali `--allow-unapproved-ref` / `--no-reference` atas permintaan pengguna).
+4. Sisa aset: `generate … --root P` (dry run) → persetujuan biaya → `--yes`. Aset karakter otomatis dibuat **dari** reference sheet (endpoint edits dengan gambar referensi) untuk menjaga identitas.
+5. Aset transparan: `background=transparent` bila model mendukung; bila tidak/ditolak, script meminta latar hijau #00FF00 dan menghapusnya otomatis (`--green-screen` untuk memaksa jalur ini).
+6. Hasil berstatus `generated` (bukan `approved`). Jalankan `cf_assets.py check`, tunjukkan gambar ke pengguna, tolak/ulang yang menyimpang (`--assets ID --force`), lalu `set-status … approved`.
+7. Opsi biaya: `--quality low` untuk draf/animatic, `medium` default, `high` untuk aset hero/thumbnail. `--max-images` membatasi jumlah per run (default 20).
+
+### 6b. Manual — ChatGPT (`--generator chatgpt`)
+`cf_assets.py prompts 05_visual/asset_manifest.json --generator chatgpt --outdir 05_visual/prompts` menghasilkan:
+- `prompts_chatgpt.md` — panduan langkah demi langkah + satu prompt per aset dalam bahasa alami, berisi rasio yang dipilih di ChatGPT (portrait/landscape/square), file reference sheet yang harus dilampirkan, instruksi latar transparan dengan cadangan hijau polos (dan larangan pola kotak-kotak palsu), larangan teks, dan "Avoid: …".
+- `chatgpt_session_starter.txt` — pesan pertama untuk percakapan ChatGPT proyek ini (gaya tetap, satu gambar per pesan, aturan referensi & latar).
+
+Pandu pengguna: satu percakapan per proyek → reference sheet dulu dan setujui → lampirkan sheet untuk setiap aset karakter → unduh PNG → unggah ke Claude dengan menyebut Asset ID → `cf_assets.py link` (+ `cutout` bila latar hijau/putih polos). Untuk perbaikan kecil, minta ChatGPT *mengedit* gambar yang sudah benar.
+
+### 6c. Generator lain / tanpa generator
+- Tool/connector gambar di sesi (bila benar-benar terdeteksi dan biaya disetujui): reference sheet dulu → setujui → sisanya dengan referensi; simpan dengan `cf_assets.py link ... --status generated --source "<tool/model>"`.
+- Generator lain: `cf_assets.py prompts --generator <midjourney|flux|sdxl|dalle|ideogram|generic> --outdir 05_visual/prompts` (MD/CSV/JSON).
+- Katakan dengan jelas bila **yang dibuat baru prompt, bukan gambar**.
+
+Sambil menunggu gambar final, buat placeholder (`cf_assets.py placeholders`) dan render animatic untuk cek timing.
 
 ## 7. Menerima file dari pengguna
 
